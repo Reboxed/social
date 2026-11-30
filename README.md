@@ -16,21 +16,30 @@ media/2026-12/          JPEG + MP4       ├─ scripts/build-calendar.mjs → c
 ### 1. Compte Instagram professionnel
 Dans l'appli Instagram : Paramètres → Type de compte et outils → **Passer à un compte professionnel** (Créateur ou Entreprise).
 
-### 2. App Meta + token
-1. https://developers.facebook.com/apps → **Créer une app** → cas d'usage **« Gérer les messages et le contenu sur Instagram »**.
-2. Dans l'app : **Instagram → Configuration de l'API avec connexion Instagram**.
-3. **Ajouter un compte** → connecte @rebox.ed. (Si Meta demande un testeur : Rôles de l'app → ajouter @rebox.ed en
-   *Instagram Tester*, puis accepter dans Instagram → Paramètres → Apps et sites web → Invitations de testeur.)
-4. **Générer un token** : autorise `instagram_business_basic` et `instagram_business_content_publish`.
-   Tu obtiens un **token longue durée (60 jours)** et l'**ID du compte** Instagram.
-   L'app peut rester en mode Développement : elle ne publie que sur ton propre compte, pas besoin d'App Review.
+### 2. App Meta + token (connexion unifiée)
+Les nouvelles apps Meta n'ont plus la « connexion Instagram » : elles utilisent la **connexion unifiée**, avec un token
+d'**utilisateur système** de ton **portefeuille business** (API `graph.facebook.com`). Avantage : ce token peut ne jamais expirer.
+
+1. **Portefeuille business** : https://business.facebook.com/settings → crée-le si tu n'en as pas.
+   Puis **Comptes → Comptes Instagram → Ajouter** → connecte @rebox.ed.
+   (Si Meta ne propose pas le compte : relie d'abord @rebox.ed à une Page Facebook du portefeuille, dans Instagram →
+   Paramètres → Espace Comptes, ou dans les réglages de la Page.)
+2. **App** : https://developers.facebook.com/apps → ton app → dans ses paramètres, rattache-la à ce portefeuille business.
+   Dans **Instagram → Configuration de l'API (connexion unifiée)**, ajoute les autorisations `instagram_basic` et
+   `instagram_content_publish` (garde aussi `business_management` si Meta la propose).
+3. **Utilisateur système** : portefeuille → **Utilisateurs → Utilisateurs système → Ajouter** (rôle Admin).
+   **Attribuer des éléments** : l'app (contrôle total) et le compte Instagram @rebox.ed (contrôle total / publier du contenu).
+4. **Générer un token** (sur l'utilisateur système) : choisis l'app, expiration **Jamais**, coche `instagram_basic`,
+   `instagram_content_publish` (+ `business_management` si proposé). Copie le token tout de suite : il ne sera plus affiché.
+5. **ID du compte Instagram** : portefeuille → Comptes → Comptes Instagram → @rebox.ed → l'**ID** affiché
+   (ce n'est pas l'ID de la Page Facebook ni ton nom d'utilisateur).
+
+L'app peut rester en mode Développement : elle ne publie que sur ton propre compte.
 
 ### 3. GitHub
-Dépôt `Reboxed/social` → Settings :
-- **Pages** : Source *Deploy from a branch*, `main`, `/ (root)`.
-- **Secrets and variables → Actions → Secrets** : `IG_ACCESS_TOKEN` (le token), `IG_USER_ID` (l'ID du compte).
-- (facultatif) **Variables** : `IG_API_BASE` = `https://graph.facebook.com/v24.0` seulement si ton token vient de
-  l'ancienne connexion par Page Facebook.
+Dépôt `Reboxed/social` → Settings → **Secrets and variables → Actions → Secrets** :
+`IG_ACCESS_TOKEN` (le token), `IG_USER_ID` (l'ID du compte Instagram).
+(Pages est déjà activé ; la variable `IG_API_BASE` vaut `https://graph.facebook.com/v24.0`.)
 
 ### 4. Vérifier
 Actions → **Instagram** → *Run workflow* → mode **check** : le token doit afficher `@rebox.ed` et tous les fichiers
@@ -51,11 +60,8 @@ Actions → **Instagram** → *Run workflow* → mode **check** : le token doit 
   l'API : publie `media/2026-12/story-*.jpg` depuis l'appli.
 
 ## Token
-Il dure **60 jours** : un token créé début décembre couvre tout le mois et janvier. Pour le prolonger avant expiration :
-```
-curl "https://graph.instagram.com/refresh_access_token?grant_type=ig_refresh_token&access_token=ANCIEN_TOKEN"
-```
-puis remplace le secret `IG_ACCESS_TOKEN`.
+Un token d'utilisateur système créé avec l'expiration **Jamais** n'a rien à renouveler. S'il est révoqué, ou si le
+mode check affiche une erreur de token, regénère-le (étape 2.4) et remplace le secret `IG_ACCESS_TOKEN`.
 
 ## En local
 ```

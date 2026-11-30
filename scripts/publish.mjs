@@ -4,7 +4,7 @@
 //   node scripts/publish.mjs --check      check the token and that every upcoming media URL is online (sends nothing)
 //   node scripts/publish.mjs --only 03 --force   publish post 03 now, whatever its date
 // Env: IG_ACCESS_TOKEN, IG_USER_ID (required to publish / check)
-//      IG_API_BASE   (default https://graph.instagram.com/v24.0; use https://graph.facebook.com/v24.0 for a Facebook-Page token)
+//      IG_API_BASE   (default https://graph.facebook.com/v24.0 = unified login / system user token; https://graph.instagram.com/v24.0 for an older Instagram Login token)
 //      MEDIA_BASE_URL (default https://reboxed.github.io/social/)
 // Exit code 1 when a due post could not be published (the GitHub Action then fails and GitHub e-mails you).
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
@@ -18,7 +18,7 @@ const opt = (f) => (args.includes(f) ? args[args.indexOf(f) + 1] : null);
 const DRY = flag('--dry-run'), CHECK = flag('--check'), FORCE = flag('--force'), ONLY = opt('--only');
 const MAX_LATE_H = 36;
 
-const API = (process.env.IG_API_BASE || 'https://graph.instagram.com/v24.0').replace(/\/$/, '');
+const API = (process.env.IG_API_BASE || 'https://graph.facebook.com/v24.0').replace(/\/$/, '');
 const BASE = (process.env.MEDIA_BASE_URL || 'https://reboxed.github.io/social/').replace(/\/?$/, '/');
 const TOKEN = process.env.IG_ACCESS_TOKEN, USER = process.env.IG_USER_ID;
 
@@ -86,10 +86,13 @@ let failed = 0;
 
 if (CHECK) {
   if (!TOKEN || !USER) { console.error('IG_ACCESS_TOKEN et IG_USER_ID requis'); process.exit(2); }
-  const me = await graph('GET', 'me', { fields: 'user_id,username' }).catch((e) => ({ error: e.message }));
-  log(me.error ? `token : ERREUR ${me.error}` : `token OK : @${me.username} (id ${me.user_id ?? me.id})`);
-  if (me.error) failed++;
-  if (!me.error && me.user_id && String(me.user_id) !== String(USER)) log(`⚠ IG_USER_ID (${USER}) ≠ user_id du token (${me.user_id})`);
+  // Works with both setups: Instagram Login (graph.instagram.com) and unified / Facebook login (graph.facebook.com).
+  log(`API : ${API}`);
+  const acct = await graph('GET', USER, { fields: 'id,username' }).catch((e) => ({ error: e.message }));
+  log(acct.error ? `compte : ERREUR ${acct.error}` : `compte OK : @${acct.username} (id ${acct.id})`);
+  const lim = await graph('GET', `${USER}/content_publishing_limit`, { fields: 'quota_usage,config' }).catch((e) => ({ error: e.message }));
+  log(lim.error ? `droit de publier : ERREUR ${lim.error}` : `droit de publier OK (quota utilisé : ${lim.data?.[0]?.quota_usage ?? 0}/${lim.data?.[0]?.config?.quota_total ?? '?'} sur 24 h)`);
+  if (acct.error || lim.error) failed++;
 }
 
 for (const p of posts) {
