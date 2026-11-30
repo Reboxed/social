@@ -58,6 +58,8 @@ function lint(p) {
   if (tags.length > 30) errs.push(`${tags.length} hashtags (> 30)`);
   if (p.type === 'carousel' && (p.media.length < 2 || p.media.length > 10)) errs.push(`carrousel de ${p.media.length} images (2 à 10)`);
   if (p.media.some((m) => /\.png$/i.test(m))) errs.push('PNG refusé par l’API : JPEG seulement');
+  if (p.type === 'reel' && !p.cover) errs.push('miniature manquante : ajoute "cover" (node scripts/add-reel.mjs en crée une)');
+  if (p.cover && !/\.jpe?g$/i.test(p.cover)) errs.push(`miniature en JPEG seulement : ${p.cover}`);
   return errs;
 }
 
