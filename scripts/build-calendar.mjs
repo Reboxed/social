@@ -31,7 +31,9 @@ const posts = [];
 for (const sec of md.split(/^## /m).slice(1)) {
   const m = sec.match(/^(\d\d) · (.+)/);
   if (!m || !plan[m[1]]) continue;
-  const [date, type, media, cover] = plan[m[1]];
+  const [date, type, media, ownCover] = plan[m[1]];
+  // every reel gets a thumbnail: <id>-couverture.jpg unless the plan names another one
+  const cover = ownCover ?? (type === 'reel' ? `${M}${m[1]}-couverture.jpg` : undefined);
   const lines = sec.split('\n').filter((l) => l.startsWith('>')).map((l) => l.replace(/^> ?/, ''));
   const caption = lines.join('\n').trim();
   if (!caption) throw new Error(`post ${m[1]}: no caption`);

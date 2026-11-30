@@ -47,9 +47,17 @@ Actions → **Instagram** → *Run workflow* → mode **check** : le token doit 
 
 ## Au quotidien
 
-- **Reels** : dépose la vidéo dans `media/2026-12/` sous le nom attendu **avant la date**
-  (`02-stems.mp4`, `04-automix.mp4`, `06-pads.mp4`, `08-paroles.mp4`, `12-retro.mp4`), en H.264/AAC, 9:16, 3 s à 15 min,
-  moins de 300 Mo. Sans vidéo, l'Action échoue ce jour-là et GitHub t'envoie un e-mail : rien n'est publié à moitié.
+- **Reels** : ajoute chaque vidéo **avant sa date** avec
+  ```
+  node scripts/add-reel.mjs 08 ../Reboxed_promo/reels/renders/paroles.mp4
+  git add media && git commit -m "Reel 08" && git push
+  ```
+  Le script la vérifie (9:16, 3 s à 15 min), la réencode en H.264/AAC si besoin ou si elle dépasse 95 Mo (GitHub refuse
+  plus de 100 Mo, et Pages ne sert pas les fichiers Git LFS), et la range sous le bon nom (`02-stems.mp4`, `04-automix.mp4`…).
+  Sans vidéo, l'Action échoue ce jour-là et GitHub t'envoie un e-mail : rien n'est publié à moitié.
+- **Miniatures** : chaque reel part avec sa miniature `NN-couverture.jpg` (1080 × 1920, JPEG), sinon il n'est pas publié.
+  `add-reel` garde la couverture dessinée si elle existe ; sinon il en tire une de la vidéo (`--at 2.5` pour choisir
+  l'instant) ; `--cover image.png` en impose une autre.
 - **Changer un texte** : modifie `legendes/2026-12.md`, puis `node scripts/build-calendar.mjs`, commit, push.
 - **Changer une date ou une heure** : `scripts/build-calendar.mjs` (`plan` et `TIME`).
 - **Publier un post tout de suite** : Actions → Instagram → mode **force**, id du post (ex. `07`).
