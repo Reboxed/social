@@ -1,0 +1,58 @@
+name: Instagram
+
+on:
+  schedule:
+    # every 30 min from 16:00 to 19:30 UTC (17:00–20:30 Paris in winter); posts are due at 18:30 Paris
+    - cron: '0,30 16-19 * * *'
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'publish (due posts), dry-run, check, or force (publish the post given below now)'
+        default: dry-run
+        type: choice
+        options: [dry-run, check, publish, force]
+      only:
+        description: 'Post id (01–13), required for force'
+        required: false
+
+concurrency:
+  group: instagram
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Publish
+        env:
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_API_BASE: ${{ vars.IG_API_BASE }}
+          MEDIA_BASE_URL: ${{ vars.MEDIA_BASE_URL }}
+          MODE: ${{ inputs.mode || 'publish' }}
+          ONLY: ${{ inputs.only }}
+        run: |
+          case "$MODE" in
+            dry-run) node scripts/publish.mjs --dry-run ${ONLY:+--only $ONLY} ;;
+            check)   node scripts/publish.mjs --check ;;
+            force)   test -n "$ONLY" || { echo "force needs a post id"; exit 2; }; node scripts/publish.mjs --only "$ONLY" --force ;;
+            *)       node scripts/publish.mjs ;;
+          esac
+      - name: Save published.json
+        if: always()
+        run: |
+          if [ -n "$(git status --porcelain published.json)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add published.json
+            git commit -m "Published posts"
+            git push
+          fi

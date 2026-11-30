@@ -1,0 +1,43 @@
+// Builds calendar.json from legendes/2026-12.md (captions = the "> " block under each "## NN ·" heading).
+// Usage: node scripts/build-calendar.mjs
+import { readFileSync, writeFileSync } from 'node:fs';
+
+const md = readFileSync(new URL('../legendes/2026-12.md', import.meta.url), 'utf8');
+const TIME = '18:30'; // Europe/Paris
+const M = 'media/2026-12/';
+const seq = (base, n) => Array.from({ length: n }, (_, i) => `${M}${base}-${i + 1}.jpg`);
+
+// id → date, type, media. Reels: video to drop in media/2026-12/ before the date (see README).
+const plan = {
+  '01': ['2026-12-01', 'carousel', seq('01-cest-quoi', 6)],
+  '02': ['2026-12-03', 'reel', [`${M}02-stems.mp4`], `${M}02-couverture.jpg`],
+  '03': ['2026-12-05', 'carousel', seq('03-bibliotheque', 5)],
+  '04': ['2026-12-08', 'reel', [`${M}04-automix.mp4`], `${M}04-couverture.jpg`],
+  '05': ['2026-12-10', 'carousel', seq('05-rangement', 5)],
+  '06': ['2026-12-12', 'reel', [`${M}06-pads.mp4`], `${M}06-couverture.jpg`],
+  '07': ['2026-12-15', 'carousel', seq('07-nouvel-an', 7)],
+  '08': ['2026-12-17', 'reel', [`${M}08-paroles.mp4`], `${M}08-couverture.jpg`],
+  '09': ['2026-12-19', 'carousel', seq('09-dj-inde', 5)],
+  '10': ['2026-12-22', 'carousel', seq('10-prix', 5)],
+  '11': ['2026-12-24', 'image', [`${M}11-noel.jpg`]],
+  '12': ['2026-12-27', 'reel', [`${M}12-retro.mp4`], `${M}12-couverture.jpg`],
+  '13': ['2026-12-31', 'image', [`${M}13-bonne-annee.jpg`]],
+};
+
+// Paris is UTC+1 all December (no DST).
+const toUtc = (date, time) => new Date(`${date}T${time}:00+01:00`).toISOString();
+
+const posts = [];
+for (const sec of md.split(/^## /m).slice(1)) {
+  const m = sec.match(/^(\d\d) · (.+)/);
+  if (!m || !plan[m[1]]) continue;
+  const [date, type, media, cover] = plan[m[1]];
+  const lines = sec.split('\n').filter((l) => l.startsWith('>')).map((l) => l.replace(/^> ?/, ''));
+  const caption = lines.join('\n').trim();
+  if (!caption) throw new Error(`post ${m[1]}: no caption`);
+  posts.push({ id: m[1], title: m[2].trim(), at: toUtc(date, TIME), type, media, ...(cover ? { cover } : {}), caption });
+}
+const missing = Object.keys(plan).filter((id) => !posts.some((p) => p.id === id));
+if (missing.length) throw new Error(`no section for: ${missing.join(', ')}`);
+writeFileSync(new URL('../calendar.json', import.meta.url), JSON.stringify({ timezone: 'Europe/Paris', posts }, null, 2) + '\n');
+console.log(`calendar.json: ${posts.length} posts`);

@@ -1,0 +1,121 @@
+// Publishes the due posts of calendar.json to Instagram (Instagram Graph API, content publishing).
+//   node scripts/publish.mjs              publish every post whose time has come and that is not in published.json
+//   node scripts/publish.mjs --dry-run    show what would be published, check files and captions, send nothing
+//   node scripts/publish.mjs --check      check the token and that every upcoming media URL is online (sends nothing)
+//   node scripts/publish.mjs --only 03 --force   publish post 03 now, whatever its date
+// Env: IG_ACCESS_TOKEN, IG_USER_ID (required to publish / check)
+//      IG_API_BASE   (default https://graph.instagram.com/v24.0; use https://graph.facebook.com/v24.0 for a Facebook-Page token)
+//      MEDIA_BASE_URL (default https://reboxed.github.io/social/)
+// Exit code 1 when a due post could not be published (the GitHub Action then fails and GitHub e-mails you).
+import { readFileSync, writeFileSync, existsSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import { dirname, join } from 'node:path';
+
+const root = join(dirname(fileURLToPath(import.meta.url)), '..');
+const args = process.argv.slice(2);
+const flag = (f) => args.includes(f);
+const opt = (f) => (args.includes(f) ? args[args.indexOf(f) + 1] : null);
+const DRY = flag('--dry-run'), CHECK = flag('--check'), FORCE = flag('--force'), ONLY = opt('--only');
+const MAX_LATE_H = 36;
+
+const API = (process.env.IG_API_BASE || 'https://graph.instagram.com/v24.0').replace(/\/$/, '');
+const BASE = (process.env.MEDIA_BASE_URL || 'https://reboxed.github.io/social/').replace(/\/?$/, '/');
+const TOKEN = process.env.IG_ACCESS_TOKEN, USER = process.env.IG_USER_ID;
+
+const cal = JSON.parse(readFileSync(join(root, 'calendar.json'), 'utf8'));
+const pubFile = join(root, 'published.json');
+const published = existsSync(pubFile) ? JSON.parse(readFileSync(pubFile, 'utf8')) : {};
+const save = () => writeFileSync(pubFile, JSON.stringify(published, null, 2) + '\n');
+const url = (p) => BASE + p;
+const log = (...a) => console.log(new Date().toISOString().slice(11, 19), ...a);
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+async function graph(method, path, params = {}) {
+  const body = new URLSearchParams({ ...params, access_token: TOKEN });
+  const res = method === 'GET' ? await fetch(`${API}/${path}?${body}`) : await fetch(`${API}/${path}`, { method, body });
+  const json = await res.json().catch(() => ({}));
+  if (!res.ok || json.error) throw new Error(`${method} ${path}: ${json.error?.message ?? res.status} ${json.error?.error_user_msg ?? ''}`.trim());
+  return json;
+}
+
+/** Waits until a media container is ready (images take seconds, reels up to a few minutes). */
+async function ready(id, label) {
+  for (let i = 0; i < 90; i++) {
+    const { status_code: s, status } = await graph('GET', id, { fields: 'status_code,status' });
+    if (s === 'FINISHED') return;
+    if (s === 'ERROR' || s === 'EXPIRED') throw new Error(`${label}: container ${s} ${status ?? ''}`);
+    await sleep(i < 6 ? 3000 : 10000);
+  }
+  throw new Error(`${label}: container not ready after 15 min`);
+}
+
+/** Problems that make a post impossible to publish, found without the network. */
+function lint(p) {
+  const errs = [];
+  for (const f of [...p.media, ...(p.cover ? [p.cover] : [])]) if (!existsSync(join(root, f))) errs.push(`fichier manquant : ${f}`);
+  if (p.caption.length > 2200) errs.push(`légende trop longue (${p.caption.length} > 2200)`);
+  const tags = p.caption.match(/#[\p{L}\p{N}_]+/gu) ?? [];
+  if (tags.length > 30) errs.push(`${tags.length} hashtags (> 30)`);
+  if (p.type === 'carousel' && (p.media.length < 2 || p.media.length > 10)) errs.push(`carrousel de ${p.media.length} images (2 à 10)`);
+  if (p.media.some((m) => /\.png$/i.test(m))) errs.push('PNG refusé par l’API : JPEG seulement');
+  return errs;
+}
+
+async function publish(p) {
+  let creation;
+  if (p.type === 'image') {
+    creation = (await graph('POST', `${USER}/media`, { image_url: url(p.media[0]), caption: p.caption })).id;
+  } else if (p.type === 'carousel') {
+    const children = [];
+    for (const m of p.media) children.push((await graph('POST', `${USER}/media`, { image_url: url(m), is_carousel_item: 'true' })).id);
+    for (const c of children) await ready(c, `${p.id} item`);
+    creation = (await graph('POST', `${USER}/media`, { media_type: 'CAROUSEL', children: children.join(','), caption: p.caption })).id;
+  } else if (p.type === 'reel') {
+    creation = (await graph('POST', `${USER}/media`, { media_type: 'REELS', video_url: url(p.media[0]), caption: p.caption, share_to_feed: 'true', ...(p.cover ? { cover_url: url(p.cover) } : {}) })).id;
+  } else throw new Error(`type inconnu : ${p.type}`);
+  await ready(creation, p.id);
+  const { id } = await graph('POST', `${USER}/media_publish`, { creation_id: creation });
+  const { permalink } = await graph('GET', id, { fields: 'permalink' }).catch(() => ({}));
+  return { mediaId: id, permalink: permalink ?? null };
+}
+
+const now = Date.now();
+const posts = cal.posts.filter((p) => !ONLY || p.id === ONLY);
+if (ONLY && !posts.length) { console.error(`post ${ONLY} absent du calendrier`); process.exit(2); }
+let failed = 0;
+
+if (CHECK) {
+  if (!TOKEN || !USER) { console.error('IG_ACCESS_TOKEN et IG_USER_ID requis'); process.exit(2); }
+  const me = await graph('GET', 'me', { fields: 'user_id,username' }).catch((e) => ({ error: e.message }));
+  log(me.error ? `token : ERREUR ${me.error}` : `token OK : @${me.username} (id ${me.user_id ?? me.id})`);
+  if (me.error) failed++;
+  if (!me.error && me.user_id && String(me.user_id) !== String(USER)) log(`⚠ IG_USER_ID (${USER}) ≠ user_id du token (${me.user_id})`);
+}
+
+for (const p of posts) {
+  const due = new Date(p.at).getTime();
+  const tag = `${p.id} ${p.at.slice(0, 16)}Z ${p.type.padEnd(8)} ${p.title}`;
+  if (published[p.id]) { if (DRY || CHECK) log(`✓ déjà publié  ${tag}`); continue; }
+  const errs = lint(p);
+  if (CHECK) {
+    for (const f of [...p.media, ...(p.cover ? [p.cover] : [])]) {
+      const r = await fetch(url(f), { method: 'HEAD' }).catch(() => null);
+      if (!r?.ok) errs.push(`hors ligne (${r?.status ?? 'réseau'}) : ${url(f)}`);
+    }
+    log(`${errs.length ? '✗' : '·'} ${tag}${errs.length ? '\n    ' + errs.join('\n    ') : ''}`);
+    continue;
+  }
+  const isDue = FORCE || due <= now;
+  if (!isDue) { if (DRY) log(`… à venir      ${tag}${errs.length ? '\n    ⚠ ' + errs.join('\n    ⚠ ') : ''}`); continue; }
+  if (!FORCE && now - due > MAX_LATE_H * 3600e3) { log(`✗ trop en retard (> ${MAX_LATE_H} h), pas publié : ${tag} — publie-le à la main ou avec --only ${p.id} --force`); failed++; continue; }
+  if (errs.length) { log(`✗ ${tag}\n    ${errs.join('\n    ')}`); failed++; continue; }
+  if (DRY) { log(`→ serait publié ${tag}\n${p.caption.split('\n').map((l) => '    | ' + l).join('\n')}`); continue; }
+  if (!TOKEN || !USER) { console.error('IG_ACCESS_TOKEN et IG_USER_ID requis'); process.exit(2); }
+  try {
+    log(`→ publication  ${tag}`);
+    published[p.id] = { ...(await publish(p)), at: new Date().toISOString() };
+    save();
+    log(`✓ publié       ${published[p.id].permalink ?? published[p.id].mediaId}`);
+  } catch (e) { log(`✗ ÉCHEC ${tag}\n    ${e.message}`); failed++; }
+}
+process.exitCode = failed ? 1 : 0; // not process.exit(): open fetch sockets crash Node on Windows
