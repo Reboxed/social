@@ -21,6 +21,7 @@ concurrency:
 
 permissions:
   contents: write
+  issues: write
 
 jobs:
   publish:
@@ -39,6 +40,7 @@ jobs:
           MEDIA_BASE_URL: ${{ vars.MEDIA_BASE_URL }}
           MODE: ${{ inputs.mode || 'publish' }}
           ONLY: ${{ inputs.only }}
+          NOTIFY_FILE: ${{ runner.temp }}/published-now.jsonl
         run: |
           case "$MODE" in
             dry-run) node scripts/publish.mjs --dry-run ${ONLY:+--only $ONLY} ;;
@@ -56,3 +58,24 @@ jobs:
             git commit -m "Published posts"
             git push
           fi
+      # One comment per published post on the pinned issue (vars.NOTIFY_ISSUE): GitHub notifies its author.
+      - name: Notify (published)
+        if: always() && vars.NOTIFY_ISSUE != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ISSUE: ${{ vars.NOTIFY_ISSUE }}
+          FILE: ${{ runner.temp }}/published-now.jsonl
+        run: |
+          [ -s "$FILE" ] || exit 0
+          while read -r line; do
+            body=$(printf '%s' "$line" | jq -r '"✅ **Publié sur Instagram** : post " + .id + " · " + .title + "\n\n" + (.permalink // "(lien pas encore disponible)")')
+            gh issue comment "$ISSUE" -R "$GITHUB_REPOSITORY" --body "$body"
+          done < "$FILE"
+      - name: Notify (failure)
+        if: failure() && vars.NOTIFY_ISSUE != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ISSUE: ${{ vars.NOTIFY_ISSUE }}
+          MODE: ${{ inputs.mode || 'publish' }}
+        run: |
+          gh issue comment "$ISSUE" -R "$GITHUB_REPOSITORY" --body "❌ **Échec** de l'Action Instagram (mode $MODE). Journal : $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
