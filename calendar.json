@@ -1,0 +1,167 @@
+{
+  "timezone": "Europe/Paris",
+  "posts": [
+    {
+      "id": "01",
+      "title": "Mar 1 déc · Carrousel « C'est quoi Reboxed ? »",
+      "at": "2026-12-01T17:30:00.000Z",
+      "type": "carousel",
+      "media": [
+        "media/2026-12/01-cest-quoi-1.jpg",
+        "media/2026-12/01-cest-quoi-2.jpg",
+        "media/2026-12/01-cest-quoi-3.jpg",
+        "media/2026-12/01-cest-quoi-4.jpg",
+        "media/2026-12/01-cest-quoi-5.jpg",
+        "media/2026-12/01-cest-quoi-6.jpg"
+      ],
+      "caption": "Votre boîte, mieux que la leur. 📦🎛️\n\nReboxed, c'est un logiciel DJ pour Windows, fait par un DJ indé :\n→ 2 ou 4 decks, 16 hot cues, Beat FX / Color FX\n→ stems par IA, directement sur ton PC\n→ téléchargement intégré + tags automatiques\n→ export clé USB pour les platines de club\n\nPas d'abonnement. Pas de compte. Pas de pub. 127 Mo.\n\n🎁 Bêta gratuite jusqu'au 31 janvier (une clé bêta, juste ton e-mail).\nEnsuite : 5 € une fois, à vie, mises à jour comprises.\n\nLien en bio 👆 · Swipe pour voir l'appli →\n\n#dj #logicieldj #djsoftware #djfrance #mixage #djlife #windows #reboxed #djdebutant"
+    },
+    {
+      "id": "02",
+      "title": "Jeu 3 déc · Reel « Stems par IA »",
+      "at": "2026-12-03T17:30:00.000Z",
+      "type": "reel",
+      "media": [
+        "media/2026-12/02-stems.mp4"
+      ],
+      "cover": "media/2026-12/02-couverture.jpg",
+      "caption": "Coupe la voix. Garde le kick. En live. 🎤✂️\n\nLes stems de Reboxed sont calculés par IA sur ton PC : voix, batterie, basse, instruments, chacun sur son bouton.\nMode FAST pour préparer vite, HQ pour la qualité.\n\nGratuit jusqu'au 31 janvier, puis 5 € à vie. Lien en bio.\n\nMusic: \"Hot Core\" by Alex Beroza ft. Snowflake (CC BY 3.0)\n\n#dj #stems #acapella #logicieldj #djfrance #mixage #djtips #reboxed"
+    },
+    {
+      "id": "03",
+      "title": "Sam 5 déc · Carrousel « Garde ta bibliothèque »",
+      "at": "2026-12-05T17:30:00.000Z",
+      "type": "carousel",
+      "media": [
+        "media/2026-12/03-bibliotheque-1.jpg",
+        "media/2026-12/03-bibliotheque-2.jpg",
+        "media/2026-12/03-bibliotheque-3.jpg",
+        "media/2026-12/03-bibliotheque-4.jpg",
+        "media/2026-12/03-bibliotheque-5.jpg"
+      ],
+      "caption": "Changer de logiciel sans tout refaire ? C'est le but. 📂\n\n→ importe ta collection depuis ton autre logiciel DJ (fichier XML : playlists, cues, grilles)\n→ playlists intelligentes et détection des doublons\n→ réexporte quand tu veux : XML ou clé USB\n\nCompatible import/export XML Rekordbox.\n\nGratuit jusqu'au 31 janvier, lien en bio.\n\nReboxed est un logiciel indépendant, ni affilié, ni sponsorisé, ni approuvé par AlphaTheta Corporation / Pioneer DJ. Rekordbox est une marque déposée de son propriétaire.\n\n#dj #logicieldj #djsoftware #bibliothequemusicale #djfrance #playlist #reboxed"
+    },
+    {
+      "id": "04",
+      "title": "Mar 8 déc · Reel « AI Automix »",
+      "at": "2026-12-08T17:30:00.000Z",
+      "type": "reel",
+      "media": [
+        "media/2026-12/04-automix.mp4"
+      ],
+      "cover": "media/2026-12/04-couverture.jpg",
+      "caption": "Besoin d’une pause ? L’Automix prend le relais. 🤖🎚️\n\nAI Automix prépare l'enchaînement en lisant la structure des morceaux : il sort sur une fin de phrase et entre sur un début de phrase, avec un fondu de 32 temps.\n(L'Automix classique marche sans rien. La version IA utilise ta propre clé Gemini, gratuite à créer.)\n\nGratuit jusqu'au 31 janvier, lien en bio.\n\nMusic: \"Hot Core\" by Alex Beroza ft. Snowflake (CC BY 3.0)\n\n#dj #automix #ia #logicieldj #djfrance #mixage #reboxed"
+    },
+    {
+      "id": "05",
+      "title": "Jeu 10 déc · Carrousel « Une bibliothèque qui se range toute seule »",
+      "at": "2026-12-10T17:30:00.000Z",
+      "type": "carousel",
+      "media": [
+        "media/2026-12/05-rangement-1.jpg",
+        "media/2026-12/05-rangement-2.jpg",
+        "media/2026-12/05-rangement-3.jpg",
+        "media/2026-12/05-rangement-4.jpg",
+        "media/2026-12/05-rangement-5.jpg"
+      ],
+      "caption": "Tes morceaux mal nommés, c'est fini. 🧹\n\n→ les noms se nettoient tout seuls : artiste et titre séparés, tags parasites retirés\n→ tags automatiques (Deezer, MusicBrainz, Spotify, Discogs) : tu valides avant\n→ playlists intelligentes et doublons repérés champ par champ\n→ suggestions de morceaux qui vont bien ensemble\n\nGratuit jusqu'au 31 janvier, lien en bio.\n\n#dj #logicieldj #djfrance #tags #playlist #organisation #reboxed"
+    },
+    {
+      "id": "06",
+      "title": "Sam 12 déc · Reel « 64 pads + sampler »",
+      "at": "2026-12-12T17:30:00.000Z",
+      "type": "reel",
+      "media": [
+        "media/2026-12/06-pads.mp4"
+      ],
+      "cover": "media/2026-12/06-couverture.jpg",
+      "caption": "64 pads. Un sampler. Zéro matériel en plus. 🥁\n\nLance tes samples, tes boucles et tes effets à la souris ou au clavier, sur une grille de 64 pads.\n\nGratuit jusqu'au 31 janvier, lien en bio.\n\nMusic: \"Hot Core\" by Alex Beroza ft. Snowflake (CC BY 3.0)\n\n#dj #sampler #pads #fingerdrumming #logicieldj #djfrance #reboxed"
+    },
+    {
+      "id": "07",
+      "title": "Mar 15 déc · Carrousel « Ton set du Nouvel An en 5 étapes »",
+      "at": "2026-12-15T17:30:00.000Z",
+      "type": "carousel",
+      "media": [
+        "media/2026-12/07-nouvel-an-1.jpg",
+        "media/2026-12/07-nouvel-an-2.jpg",
+        "media/2026-12/07-nouvel-an-3.jpg",
+        "media/2026-12/07-nouvel-an-4.jpg",
+        "media/2026-12/07-nouvel-an-5.jpg",
+        "media/2026-12/07-nouvel-an-6.jpg",
+        "media/2026-12/07-nouvel-an-7.jpg"
+      ],
+      "caption": "Le 31, tu mixes ? Prépare-toi maintenant, pas à 22 h. 🎆\n\n1. Récupère tes morceaux (téléchargement intégré)\n2. Laisse Reboxed les taguer\n3. Pose tes hot cues : intro, refrain, drop\n4. Fais une playlist « minuit » avec un plan B\n5. Exporte sur clé USB, et teste-la avant le jour J\n\nEnregistre ce post pour le 31 📌\n\n#dj #nouvelan #reveillon #djset #djtips #logicieldj #djfrance #reboxed"
+    },
+    {
+      "id": "08",
+      "title": "Jeu 17 déc · Reel « Paroles synchronisées »",
+      "at": "2026-12-17T17:30:00.000Z",
+      "type": "reel",
+      "media": [
+        "media/2026-12/08-paroles.mp4"
+      ],
+      "cover": "media/2026-12/08-couverture.jpg",
+      "caption": "Karaoké de Noël ? Mets les paroles sur la télé. 🎄🎤\n\nReboxed affiche les paroles synchronisées sur un deuxième écran, calées sur le morceau en cours.\n\nGratuit jusqu'au 31 janvier, lien en bio.\n\nMusic: \"Hot Core\" by Alex Beroza ft. Snowflake (CC BY 3.0)\n\n#karaoke #noel #dj #soireedenoel #logicieldj #djfrance #reboxed"
+    },
+    {
+      "id": "09",
+      "title": "Sam 19 déc · Carrousel « Fait par un DJ indé »",
+      "at": "2026-12-19T17:30:00.000Z",
+      "type": "carousel",
+      "media": [
+        "media/2026-12/09-dj-inde-1.jpg",
+        "media/2026-12/09-dj-inde-2.jpg",
+        "media/2026-12/09-dj-inde-3.jpg",
+        "media/2026-12/09-dj-inde-4.jpg",
+        "media/2026-12/09-dj-inde-5.jpg"
+      ],
+      "caption": "Reboxed, c'est pas une boîte. C'est un DJ qui code. 👋\n\nPas d’investisseurs, pas de pub. Juste un logiciel que j’utilise moi-même et que j’améliore chaque semaine : on en est déjà à la version 1.38.\n\nPetite transparence : l'installeur n'est pas encore signé, donc Windows affiche « éditeur inconnu ». Swipe pour voir comment passer l'alerte →\n\nUn bug, une idée ? Écris-moi en DM ou à reboxed@proton.me.\n\n#dj #devindie #indiedev #logicieldj #djfrance #madeinfrance #reboxed"
+    },
+    {
+      "id": "10",
+      "title": "Mar 22 déc · Carrousel « FAQ prix »",
+      "at": "2026-12-22T17:30:00.000Z",
+      "type": "carousel",
+      "media": [
+        "media/2026-12/10-prix-1.jpg",
+        "media/2026-12/10-prix-2.jpg",
+        "media/2026-12/10-prix-3.jpg",
+        "media/2026-12/10-prix-4.jpg",
+        "media/2026-12/10-prix-5.jpg"
+      ],
+      "caption": "Combien ça coûte, vraiment ? 💶\n\n→ jusqu'au 31 janvier : 0 €, avec une clé bêta gratuite (juste ton e-mail)\n→ ensuite : 5 € TTC, une seule fois, à vie\n→ mises à jour comprises\n→ 3 ordinateurs par licence\n→ remboursé sous 14 jours si ça ne te va pas\n→ les bêta-testeurs auront une réduction\n\nPas d'abonnement, pas de compte.\n\nTous les détails : reboxed.github.io/tarifs.html\n\n#dj #logicieldj #sansabonnement #djfrance #reboxed"
+    },
+    {
+      "id": "11",
+      "title": "Mer 24 déc · Post « Joyeux Noël »",
+      "at": "2026-12-24T17:30:00.000Z",
+      "type": "image",
+      "media": [
+        "media/2026-12/11-noel.jpg"
+      ],
+      "caption": "Joyeux Noël 🎄\n\nMerci à tous ceux qui testent Reboxed, remontent des bugs et partagent leurs mix. On se retrouve sur les platines.\n\n#joyeuxnoel #dj #reboxed"
+    },
+    {
+      "id": "12",
+      "title": "Sam 27 déc · Reel « 2026 en 30 secondes »",
+      "at": "2026-12-27T17:30:00.000Z",
+      "type": "reel",
+      "media": [
+        "media/2026-12/12-retro.mp4"
+      ],
+      "cover": "media/2026-12/12-couverture.jpg",
+      "caption": "2026 en 30 secondes. 📦\n\nD'un logiciel avec deux decks et une bibliothèque à : stems par IA, 64 pads, téléchargement intégré, tags automatiques, paroles synchronisées, AI Automix, export USB, interface en français…\nVersion 1.38. Et 2027 arrive.\n\nGratuit jusqu'au 31 janvier, lien en bio.\n\nMusic: \"Hot Core\" by Alex Beroza ft. Snowflake (CC BY 3.0)\n\n#dj #retrospective2026 #devindie #logicieldj #djfrance #reboxed"
+    },
+    {
+      "id": "13",
+      "title": "Mer 31 déc · Post + story « Bonne année »",
+      "at": "2026-12-31T17:30:00.000Z",
+      "type": "image",
+      "media": [
+        "media/2026-12/13-bonne-annee.jpg"
+      ],
+      "caption": "Bon réveillon à tous les DJ qui bossent ce soir 🥂🎆\n\nEt un petit rappel : la bêta gratuite dure encore un mois, jusqu'au 31 janvier.\nAprès, Reboxed passe à 5 € une fois, à vie. Les bêta-testeurs auront une réduction.\n\nLien en bio.\n\n#bonneannee #nouvelan #dj #reveillon #reboxed"
+    }
+  ]
+}
