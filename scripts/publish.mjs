@@ -85,6 +85,7 @@ const now = Date.now();
 const posts = cal.posts.filter((p) => !ONLY || p.id === ONLY);
 if (ONLY && !posts.length) { console.error(`post ${ONLY} absent du calendrier`); process.exit(2); }
 let failed = 0;
+const done = []; // posts published by this run (for the notification)
 
 if (CHECK) {
   if (!TOKEN || !USER) { console.error('IG_ACCESS_TOKEN et IG_USER_ID requis'); process.exit(2); }
@@ -121,6 +122,9 @@ for (const p of posts) {
     published[p.id] = { ...(await publish(p)), at: new Date().toISOString() };
     save();
     log(`✓ publié       ${published[p.id].permalink ?? published[p.id].mediaId}`);
+    done.push({ id: p.id, title: p.title, type: p.type, permalink: published[p.id].permalink });
   } catch (e) { log(`✗ ÉCHEC ${tag}\n    ${e.message}`); failed++; }
 }
+// NOTIFY_FILE (set by the GitHub Action): one JSON line per post published now
+if (process.env.NOTIFY_FILE && done.length) writeFileSync(process.env.NOTIFY_FILE, done.map((d) => JSON.stringify(d) + '\n').join(''));
 process.exitCode = failed ? 1 : 0; // not process.exit(): open fetch sockets crash Node on Windows
