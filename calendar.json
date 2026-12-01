@@ -43,14 +43,18 @@
     },
     {
       "id": "04",
-      "title": "Mar 8 déc · Reel « AI Automix »",
+      "title": "Mar 8 déc · Carrousel « AI Automix »",
       "at": "2026-12-08T17:30:00.000Z",
-      "type": "reel",
+      "type": "carousel",
       "media": [
-        "media/2026-12/04-automix.mp4"
+        "media/2026-12/04-automix-1.jpg",
+        "media/2026-12/04-automix-2.jpg",
+        "media/2026-12/04-automix-3.jpg",
+        "media/2026-12/04-automix-4.jpg",
+        "media/2026-12/04-automix-5.jpg",
+        "media/2026-12/04-automix-6.jpg"
       ],
-      "cover": "media/2026-12/04-couverture.jpg",
-      "caption": "Besoin d’une pause ? L’Automix prend le relais. 🤖🎚️\n\nAI Automix prépare l'enchaînement en lisant la structure des morceaux : il sort sur une fin de phrase et entre sur un début de phrase, avec un fondu de 32 temps.\n(L'Automix classique marche sans rien. La version IA utilise ta propre clé Gemini, gratuite à créer.)\n\nGratuit jusqu'au 31 janvier, lien en bio.\n\nMusic: \"Hot Core\" by Alex Beroza ft. Snowflake (CC BY 3.0)\n\n#dj #automix #ia #logicieldj #djfrance #mixage #reboxed"
+      "caption": "Besoin d’une pause ? L’Automix prend le relais. 🤖🎚️\n\nSwipe pour voir comment il enchaîne ta liste :\n→ le morceau suivant est préchargé et calé sur le tempo\n→ il entre phrase sur phrase, pas au milieu d’un refrain\n→ la version IA choisit la transition : fondu, bass swap, filtre ou coupure\n\nL’Automix classique marche sans rien relier. La version IA utilise ta propre clé Gemini.\n\nGratuit jusqu’au 31 janvier, lien en bio.\n\n#dj #automix #ia #logicieldj #djfrance #mixage #djtips #reboxed"
     },
     {
       "id": "05",
@@ -68,14 +72,17 @@
     },
     {
       "id": "06",
-      "title": "Sam 12 déc · Reel « 64 pads + sampler »",
+      "title": "Sam 12 déc · Carrousel « 64 pads + sampler »",
       "at": "2026-12-12T17:30:00.000Z",
-      "type": "reel",
+      "type": "carousel",
       "media": [
-        "media/2026-12/06-pads.mp4"
+        "media/2026-12/06-pads-1.jpg",
+        "media/2026-12/06-pads-2.jpg",
+        "media/2026-12/06-pads-3.jpg",
+        "media/2026-12/06-pads-4.jpg",
+        "media/2026-12/06-pads-5.jpg"
       ],
-      "cover": "media/2026-12/06-couverture.jpg",
-      "caption": "64 pads. Un sampler. Zéro matériel en plus. 🥁\n\nLance tes samples, tes boucles et tes effets à la souris ou au clavier, sur une grille de 64 pads.\n\nGratuit jusqu'au 31 janvier, lien en bio.\n\nMusic: \"Hot Core\" by Alex Beroza ft. Snowflake (CC BY 3.0)\n\n#dj #sampler #pads #fingerdrumming #logicieldj #djfrance #reboxed"
+      "caption": "64 pads. Un sampler. Zéro matériel en plus. 🥁\n\n→ 16 cases de sampler : un clic capture la boucle qui joue\n→ 64 pads en 3 modes : SAMPLER, INSTRUMENT (dans la tonalité du morceau) et SHOW\n→ tes kits : nom, note, gain, pitch, couleur, quantize\n\nTout se joue à la souris, directement dans Reboxed.\n\nGratuit jusqu’au 31 janvier, lien en bio.\n\n#dj #sampler #pads #logicieldj #djfrance #beatmaking #reboxed"
     },
     {
       "id": "07",
@@ -144,14 +151,19 @@
     },
     {
       "id": "12",
-      "title": "Sam 27 déc · Reel « 2026 en 30 secondes »",
+      "title": "Sam 27 déc · Carrousel « 6 semaines, de la 1.0 à la 1.38 »",
       "at": "2026-12-27T17:30:00.000Z",
-      "type": "reel",
+      "type": "carousel",
       "media": [
-        "media/2026-12/12-retro.mp4"
+        "media/2026-12/12-retro-1.jpg",
+        "media/2026-12/12-retro-2.jpg",
+        "media/2026-12/12-retro-3.jpg",
+        "media/2026-12/12-retro-4.jpg",
+        "media/2026-12/12-retro-5.jpg",
+        "media/2026-12/12-retro-6.jpg",
+        "media/2026-12/12-retro-7.jpg"
       ],
-      "cover": "media/2026-12/12-couverture.jpg",
-      "caption": "2026 en 30 secondes. 📦\n\nD'un logiciel avec deux decks et une bibliothèque à : stems par IA, 64 pads, téléchargement intégré, tags automatiques, paroles synchronisées, AI Automix, export USB, interface en français…\nVersion 1.38. Et 2027 arrive.\n\nGratuit jusqu'au 31 janvier, lien en bio.\n\nMusic: \"Hot Core\" by Alex Beroza ft. Snowflake (CC BY 3.0)\n\n#dj #retrospective2026 #devindie #logicieldj #djfrance #reboxed"
+      "caption": "6 semaines. De la 1.0 à la 1.38. 📦\n\nReboxed est né le 18 octobre. Depuis : stems par IA, pads et sampler, paroles synchronisées, téléchargement intégré, interface en français, AI Automix…\n\nEt 2027 ? Dis-moi en commentaire ce que tu veux voir arriver 👇\n\nGratuit jusqu’au 31 janvier, lien en bio.\n\n#dj #devindie #logicieldj #djfrance #retrospective #reboxed"
     },
     {
       "id": "13",
