@@ -7,10 +7,11 @@ const TIME = '18:30'; // Europe/Paris
 const M = 'media/2026-12/';
 const seq = (base, n) => Array.from({ length: n }, (_, i) => `${M}${base}-${i + 1}.jpg`);
 
-// id → date, type, media. Reels: video to drop in media/2026-12/ before the date (see README).
+// id → date, type, media, [cover], [time, default TIME]. Reels: video to drop in media/2026-12/ before the date (see README).
 const plan = {
   '01': ['2026-12-01', 'carousel', seq('01-cest-quoi', 6)],
   '02': ['2026-12-03', 'reel', [`${M}02-stems.mp4`], `${M}02-couverture.jpg`],
+  '14': ['2026-12-03', 'reel', [`${M}14-pub.mp4`], `${M}14-couverture.jpg`, '12:30'],
   '03': ['2026-12-05', 'carousel', seq('03-bibliotheque', 5)],
   '04': ['2026-12-08', 'carousel', seq('04-automix', 6)],
   '05': ['2026-12-10', 'carousel', seq('05-rangement', 5)],
@@ -31,14 +32,15 @@ const posts = [];
 for (const sec of md.split(/^## /m).slice(1)) {
   const m = sec.match(/^(\d\d) · (.+)/);
   if (!m || !plan[m[1]]) continue;
-  const [date, type, media, ownCover] = plan[m[1]];
+  const [date, type, media, ownCover, time] = plan[m[1]];
   // every reel gets a thumbnail: <id>-couverture.jpg unless the plan names another one
   const cover = ownCover ?? (type === 'reel' ? `${M}${m[1]}-couverture.jpg` : undefined);
   const lines = sec.split('\n').filter((l) => l.startsWith('>')).map((l) => l.replace(/^> ?/, ''));
   const caption = lines.join('\n').trim();
   if (!caption) throw new Error(`post ${m[1]}: no caption`);
-  posts.push({ id: m[1], title: m[2].trim(), at: toUtc(date, TIME), type, media, ...(cover ? { cover } : {}), caption });
+  posts.push({ id: m[1], title: m[2].trim(), at: toUtc(date, time ?? TIME), type, media, ...(cover ? { cover } : {}), caption });
 }
+posts.sort((a, b) => a.at.localeCompare(b.at));
 const missing = Object.keys(plan).filter((id) => !posts.some((p) => p.id === id));
 if (missing.length) throw new Error(`no section for: ${missing.join(', ')}`);
 writeFileSync(new URL('../calendar.json', import.meta.url), JSON.stringify({ timezone: 'Europe/Paris', posts }, null, 2) + '\n');
