@@ -2,8 +2,9 @@ name: Instagram
 
 on:
   schedule:
-    # every 30 min from 16:00 to 19:30 UTC (17:00–20:30 Paris in winter); posts are due at 18:30 Paris
-    - cron: '0,30 16-19 * * *'
+    # GitHub often delays or skips scheduled runs: try every 15 min all day (free on a public repo).
+    # The primary trigger is a manual dispatch at 18:31 Paris from the user's PC (scripts/trigger.cmd).
+    - cron: '7,22,37,52 * * * *'
   workflow_dispatch:
     inputs:
       mode:
