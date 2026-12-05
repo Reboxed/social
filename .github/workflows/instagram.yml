@@ -1,20 +1,26 @@
 name: Instagram
 
+# Publishing chain: GitHub's own schedule is far too irregular here (1–3 runs a day instead of 96).
+# So each "publish" run waits until the next post is due (at most 5 h 30), publishes it, then starts
+# the next run itself (a workflow_dispatch from GITHUB_TOKEN does start a new run). The hourly
+# schedule only revives the chain if it ever stops. Only one run at a time (concurrency group).
 on:
   schedule:
-    # GitHub often delays or skips scheduled runs: try every 15 min all day (free on a public repo).
-    # The primary trigger is a manual dispatch at 18:31 Paris from the user's PC (scripts/trigger.cmd).
-    - cron: '7,22,37,52 * * * *'
+    - cron: '17 * * * *'
   workflow_dispatch:
     inputs:
       mode:
-        description: 'publish (due posts), dry-run, check, or force (publish the post given below now)'
+        description: 'publish (wait for the next post, publish, continue the chain), dry-run, check, or force (publish the post given below now)'
         default: dry-run
         type: choice
         options: [dry-run, check, publish, force]
       only:
-        description: 'Post id (01–13), required for force'
+        description: 'Post id, required for force'
         required: false
+      min_wait:
+        description: 'Seconds to wait at least before publishing (set by the chain after a failure)'
+        required: false
+        default: '0'
 
 concurrency:
   group: instagram
@@ -23,23 +29,38 @@ concurrency:
 permissions:
   contents: write
   issues: write
+  actions: write
 
 jobs:
   publish:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 350
+    env:
+      MODE: ${{ inputs.mode || 'publish' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: Wait for the next post
+        if: env.MODE == 'publish'
+        env:
+          MIN_WAIT: ${{ inputs.min_wait || '0' }}
+        run: |
+          W=$(node scripts/next-due.mjs)
+          echo "NEXT_DUE=$W" >> "$GITHUB_ENV"
+          if [ "$W" -lt 0 ]; then echo "Nothing left to publish."; exit 0; fi
+          [ "$W" -lt "$MIN_WAIT" ] && W=$MIN_WAIT
+          [ "$W" -gt 19800 ] && W=19800
+          echo "Next post in $((W / 60)) min: waiting."
+          sleep "$W"
+          git pull --quiet --rebase origin main
       - name: Publish
         env:
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
           IG_API_BASE: ${{ vars.IG_API_BASE }}
           MEDIA_BASE_URL: ${{ vars.MEDIA_BASE_URL }}
-          MODE: ${{ inputs.mode || 'publish' }}
           ONLY: ${{ inputs.only }}
           NOTIFY_FILE: ${{ runner.temp }}/published-now.jsonl
         run: |
@@ -57,6 +78,7 @@ jobs:
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git add published.json
             git commit -m "Published posts"
+            git pull --quiet --rebase origin main
             git push
           fi
       # One comment per published post on the pinned issue (vars.NOTIFY_ISSUE): GitHub notifies its author.
@@ -77,6 +99,16 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           ISSUE: ${{ vars.NOTIFY_ISSUE }}
-          MODE: ${{ inputs.mode || 'publish' }}
         run: |
           gh issue comment "$ISSUE" -R "$GITHUB_REPOSITORY" --body "❌ **Échec** de l'Action Instagram (mode $MODE). Journal : $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+      # Keep the chain going (also after a failure, but then not before an hour).
+      - name: Start the next run
+        if: always() && env.MODE == 'publish'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          FAILED: ${{ job.status != 'success' }}
+        run: |
+          git pull --quiet --rebase origin main || true
+          if [ "$(node scripts/next-due.mjs)" -lt 0 ]; then echo "Nothing left: chain stops (the hourly schedule restarts it)."; exit 0; fi
+          WAIT=0; [ "$FAILED" = "true" ] && WAIT=3600
+          gh workflow run instagram.yml -R "$GITHUB_REPOSITORY" --ref main -f mode=publish -f min_wait=$WAIT
