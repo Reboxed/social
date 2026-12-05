@@ -1,6 +1,6 @@
 // Builds calendar.json from legendes/2026-12.md (captions = the "> " block under each "## NN ·" heading).
 // Usage: node scripts/build-calendar.mjs
-import { readFileSync, writeFileSync } from 'node:fs';
+import { readFileSync, writeFileSync, readdirSync } from 'node:fs';
 
 const md = readFileSync(new URL('../legendes/2026-12.md', import.meta.url), 'utf8');
 const TIME = '18:30'; // Europe/Paris
@@ -39,6 +39,14 @@ for (const sec of md.split(/^## /m).slice(1)) {
   const caption = lines.join('\n').trim();
   if (!caption) throw new Error(`post ${m[1]}: no caption`);
   posts.push({ id: m[1], title: m[2].trim(), at: toUtc(date, time ?? TIME), type, media, ...(cover ? { cover } : {}), caption });
+}
+// Automatic videos: one post per video/specs/*.json (rendered by scripts/render-videos.mjs).
+const specDir = new URL('../video/specs/', import.meta.url);
+for (const f of readdirSync(specDir).filter((f) => f.endsWith('.json'))) {
+  const s = JSON.parse(readFileSync(new URL(f, specDir), 'utf8'));
+  if (posts.some((p) => p.id === s.id)) throw new Error(`id ${s.id} used twice (legendes + video/specs)`);
+  const dir = `media/${s.date.slice(0, 7)}/`;
+  posts.push({ id: s.id, title: s.title, at: toUtc(s.date, s.time ?? TIME), type: 'reel', media: [`${dir}${s.id}-video.mp4`], cover: `${dir}${s.id}-couverture.jpg`, caption: s.caption });
 }
 posts.sort((a, b) => a.at.localeCompare(b.at));
 const missing = Object.keys(plan).filter((id) => !posts.some((p) => p.id === id));

@@ -1,0 +1,52 @@
+{
+  "id": "21",
+  "date": "2027-01-20",
+  "time": "12:30",
+  "title": "Mer 20 janv · Vidéo « Automix »",
+  "music": "senseless.mp3",
+  "bpm": 129,
+  "hook": {
+    "line1": "Une pause ?",
+    "line2": "L’Automix prend le relais.",
+    "small": [
+      "Phrase sur phrase."
+    ]
+  },
+  "scenes": [
+    {
+      "kicker": "AUTOMIX",
+      "color": "green",
+      "line1": "Ta liste,",
+      "line2": "enchaînée toute seule.",
+      "shot": "playlists"
+    },
+    {
+      "kicker": "PHRASE SUR PHRASE",
+      "color": "blue",
+      "line1": "Il entre au bon moment,",
+      "line2": "pas au milieu d’un refrain.",
+      "shot": "decks"
+    },
+    {
+      "kicker": "AI AUTOMIX",
+      "color": "pink",
+      "line1": "L’IA choisit",
+      "line2": "la transition.",
+      "shot": "deck"
+    },
+    {
+      "kicker": "SANS IA AUSSI",
+      "color": "orange",
+      "line1": "Pas de clé IA ?",
+      "line2": "L’Automix marche quand même.",
+      "shot": "decks"
+    }
+  ],
+  "outro": {
+    "line1": "Prépare tes morceaux.",
+    "line2": "Mixe sur ton PC.",
+    "offer": "jusqu’au 31 janvier",
+    "offerSmall": "puis 5 € une fois, à vie"
+  },
+  "caption": "Une pause ? L’Automix prend le relais. 🤖🎚️\n\nIl enchaîne ta liste phrase sur phrase. La version IA choisit la transition (fondu, bass swap, filtre, coupure) avec ta propre clé Gemini ; sans clé, l’Automix classique marche quand même.\n\nGratuit jusqu’au 31 janvier, puis 5 € une fois, à vie. Lien en bio.\n\nMusic: \"Senseless\" by Beat Mekanik (CC BY 4.0)\n\n#dj #logicieldj #djsoftware #djfrance #mixage #djlife #reboxed"
+}

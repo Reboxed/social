@@ -1,0 +1,83 @@
+name: Videos
+
+# Renders the promo videos of video/specs/ that are due within the next 5 days (Remotion), adds them to
+# the calendar, and posts a preview on the pinned issue so they can be cancelled before they go out.
+# The "Instagram" workflow then publishes them at their time.
+on:
+  schedule:
+    - cron: '41 */6 * * *'
+  workflow_dispatch:
+    inputs:
+      only:
+        description: 'Video id to render now (e.g. 16), whatever its date'
+        required: false
+      force:
+        description: 'Render again even if it exists'
+        type: boolean
+        default: false
+
+concurrency:
+  group: videos
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: video/package-lock.json
+      - name: Libraries for headless Chrome
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq libnss3 libdbus-1-3 libatk1.0-0 libgbm-dev libxrandr2 libxkbcommon-dev libxfixes3 \
+            libxcomposite1 libxdamage1 libatk-bridge2.0-0 libpango-1.0-0 libcairo2 libcups2 fonts-noto-color-emoji >/dev/null
+          sudo apt-get install -y -qq libasound2t64 >/dev/null 2>&1 || sudo apt-get install -y -qq libasound2 >/dev/null
+      - name: Install Remotion
+        working-directory: video
+        run: npm ci --no-audit --no-fund
+      - name: Render due videos
+        env:
+          RENDERED_FILE: ${{ runner.temp }}/rendered.jsonl
+          ONLY: ${{ inputs.only }}
+          FORCE: ${{ inputs.force }}
+        run: node scripts/render-videos.mjs ${ONLY:+--only $ONLY} $( [ "$FORCE" = "true" ] && echo --force )
+      - name: Update the calendar and push
+        run: |
+          node scripts/build-calendar.mjs
+          if [ -n "$(git status --porcelain media calendar.json)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add media calendar.json
+            git commit -m "Rendered videos"
+            git pull --quiet --rebase origin main
+            git push
+          fi
+      - name: Post previews
+        if: vars.NOTIFY_ISSUE != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ISSUE: ${{ vars.NOTIFY_ISSUE }}
+          FILE: ${{ runner.temp }}/rendered.jsonl
+          BASE: ${{ vars.MEDIA_BASE_URL || 'https://reboxed.github.io/social/' }}
+        run: |
+          [ -s "$FILE" ] || exit 0
+          while read -r line; do
+            body=$(printf '%s' "$line" | jq -r --arg base "$BASE" '"🎬 **Vidéo prête** : post " + .id + " · " + .title + "\nPublication automatique le " + .date + " à " + .time + " (Paris).\n\nAperçu (en ligne quelques minutes après ce message) : " + $base + .mp4 + "\n\nPour l’annuler :ajoute `\"" + .id + "\": { \"skipped\": true }` dans `published.json`, ou demande-le à Claude."')
+            gh issue comment "$ISSUE" -R "$GITHUB_REPOSITORY" --body "$body"
+          done < "$FILE"
+      - name: Notify (failure)
+        if: failure() && vars.NOTIFY_ISSUE != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ISSUE: ${{ vars.NOTIFY_ISSUE }}
+        run: |
+          gh issue comment "$ISSUE" -R "$GITHUB_REPOSITORY" --body "❌ **Échec** du rendu des vidéos. Journal : $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"

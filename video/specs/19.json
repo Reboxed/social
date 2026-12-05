@@ -1,0 +1,53 @@
+{
+  "id": "19",
+  "date": "2027-01-06",
+  "time": "12:30",
+  "title": "Mer 6 janv · Vidéo « Thèmes »",
+  "music": "encryption.mp3",
+  "bpm": 125,
+  "hook": {
+    "line1": "Ton logiciel DJ,",
+    "line2": "à tes couleurs.",
+    "small": [
+      "Nouvelle année.",
+      "Nouveau look."
+    ]
+  },
+  "scenes": [
+    {
+      "kicker": "MIDNIGHT",
+      "color": "blue",
+      "line1": "Sobre",
+      "line2": "pour la nuit.",
+      "shot": "themeMidnight"
+    },
+    {
+      "kicker": "NEON",
+      "color": "pink",
+      "line1": "Néon",
+      "line2": "pour le club.",
+      "shot": "themeNeon"
+    },
+    {
+      "kicker": "EMBER",
+      "color": "orange",
+      "line1": "Braise",
+      "line2": "pour le chaud.",
+      "shot": "themeEmber"
+    },
+    {
+      "kicker": "À TOI",
+      "color": "green",
+      "line1": "Couleur d’accent,",
+      "line2": "taille de l’interface.",
+      "shot": "decks"
+    }
+  ],
+  "outro": {
+    "line1": "Prépare tes morceaux.",
+    "line2": "Mixe sur ton PC.",
+    "offer": "jusqu’au 31 janvier",
+    "offerSmall": "puis 5 € une fois, à vie"
+  },
+  "caption": "Ton logiciel DJ, à tes couleurs. 🎨\n\nPréférences ▸ Apparence : choisis un thème, ta couleur d’accent et la taille de l’interface. Nouvelle année, nouveau look.\n\nGratuit jusqu’au 31 janvier, puis 5 € une fois, à vie. Lien en bio.\n\nMusic: \"Encryption\" by Beat Mekanik (CC BY 4.0)\n\n#dj #logicieldj #djsoftware #djfrance #mixage #djlife #reboxed"
+}

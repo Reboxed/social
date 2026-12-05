@@ -1,0 +1,52 @@
+{
+  "id": "22",
+  "date": "2027-01-27",
+  "time": "12:30",
+  "title": "Mer 27 janv · Vidéo « Fin de la bêta gratuite »",
+  "music": "dance-the-night-away-ii.mp3",
+  "bpm": 128,
+  "hook": {
+    "line1": "Gratuit",
+    "line2": "jusqu’à dimanche.",
+    "small": [
+      "Puis 5 €, une fois."
+    ]
+  },
+  "scenes": [
+    {
+      "kicker": "STEMS",
+      "color": "pink",
+      "line1": "Coupe la voix.",
+      "line2": "Garde le kick.",
+      "shot": "stems"
+    },
+    {
+      "kicker": "PRÉPARE",
+      "color": "orange",
+      "line1": "Tags, cues, playlists.",
+      "line2": "Rangés pour toi.",
+      "shot": "autotag"
+    },
+    {
+      "kicker": "PAROLES",
+      "color": "blue",
+      "line1": "Le karaoké",
+      "line2": "sur un 2ᵉ écran.",
+      "shot": "lyrics"
+    },
+    {
+      "kicker": "MIXE",
+      "color": "green",
+      "line1": "Branche ton contrôleur.",
+      "line2": "Mixe sur ton PC.",
+      "shot": "deck"
+    }
+  ],
+  "outro": {
+    "line1": "Prépare tes morceaux.",
+    "line2": "Mixe sur ton PC.",
+    "offer": "jusqu’au 31 janvier",
+    "offerSmall": "puis 5 € une fois, à vie"
+  },
+  "caption": "La bêta gratuite s’arrête dimanche 31 janvier. ⏳\n\nEnsuite, Reboxed passe à 5 € une fois, à vie, mises à jour comprises. Les bêta-testeurs auront une réduction.\n\nGratuit jusqu’au 31 janvier, puis 5 € une fois, à vie. Lien en bio.\n\nMusic: \"Dance the Night Away II\" by Beat Mekanik (CC BY 4.0)\n\n#dj #logicieldj #djsoftware #djfrance #mixage #djlife #reboxed"
+}

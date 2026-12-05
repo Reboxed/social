@@ -1,0 +1,53 @@
+{
+  "id": "17",
+  "date": "2026-12-23",
+  "time": "12:30",
+  "title": "Mer 23 déc · Vidéo « Ton set du 31 »",
+  "music": "dance-the-night-away-ii.mp3",
+  "bpm": 128,
+  "hook": {
+    "line1": "Ton set du 31,",
+    "line2": "prêt ce soir.",
+    "small": [
+      "4 étapes.",
+      "Zéro stress."
+    ]
+  },
+  "scenes": [
+    {
+      "kicker": "1 · TAGUE",
+      "color": "orange",
+      "line1": "Album, genre, année :",
+      "line2": "trouvés pour toi.",
+      "shot": "autotag"
+    },
+    {
+      "kicker": "2 · RANGE",
+      "color": "green",
+      "line1": "Une playlist « minuit »",
+      "line2": "+ un plan B.",
+      "shot": "playlists"
+    },
+    {
+      "kicker": "3 · CUES",
+      "color": "blue",
+      "line1": "Pose tes hot cues :",
+      "line2": "intro, refrain, drop.",
+      "shot": "deck"
+    },
+    {
+      "kicker": "4 · RÉPÈTE",
+      "color": "pink",
+      "line1": "Teste tes enchaînements",
+      "line2": "avant le jour J.",
+      "shot": "decks"
+    }
+  ],
+  "outro": {
+    "line1": "Prépare tes morceaux.",
+    "line2": "Mixe sur ton PC.",
+    "offer": "jusqu’au 31 janvier",
+    "offerSmall": "puis 5 € une fois, à vie"
+  },
+  "caption": "Ton set du 31, prêt ce soir. 🎆\n\n1. Laisse Reboxed taguer tes morceaux\n2. Fais une playlist « minuit » et un plan B\n3. Pose tes hot cues : intro, refrain, drop\n4. Répète tes enchaînements avant le jour J\n\nEnregistre ce post pour le 31 📌\n\nGratuit jusqu’au 31 janvier, puis 5 € une fois, à vie. Lien en bio.\n\nMusic: \"Dance the Night Away II\" by Beat Mekanik (CC BY 4.0)\n\n#dj #logicieldj #djsoftware #djfrance #mixage #djlife #reboxed"
+}

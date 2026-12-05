@@ -1,0 +1,54 @@
+{
+  "id": "16",
+  "date": "2026-12-16",
+  "time": "12:30",
+  "title": "Mer 16 déc · Vidéo « Stems »",
+  "music": "senseless.mp3",
+  "bpm": 129,
+  "hook": {
+    "line1": "Isole la voix.",
+    "line2": "En direct.",
+    "small": [
+      "Batterie.",
+      "Basse.",
+      "Instruments."
+    ]
+  },
+  "scenes": [
+    {
+      "kicker": "STEMS PAR IA",
+      "color": "pink",
+      "line1": "Voix, batterie, basse,",
+      "line2": "instruments.",
+      "shot": "stems"
+    },
+    {
+      "kicker": "EN LIVE",
+      "color": "green",
+      "line1": "Coupe, isole,",
+      "line2": "remixe en live.",
+      "shot": "stems"
+    },
+    {
+      "kicker": "SUR TON PC",
+      "color": "blue",
+      "line1": "L’IA tourne",
+      "line2": "sur ton PC.",
+      "shot": "stemsQuality"
+    },
+    {
+      "kicker": "FAST OU HQ",
+      "color": "orange",
+      "line1": "Vite ou parfait :",
+      "line2": "tu choisis.",
+      "shot": "stemsQuality"
+    }
+  ],
+  "outro": {
+    "line1": "Prépare tes morceaux.",
+    "line2": "Mixe sur ton PC.",
+    "offer": "jusqu’au 31 janvier",
+    "offerSmall": "puis 5 € une fois, à vie"
+  },
+  "caption": "Isole la voix. En direct. 🎤✂️\n\nReboxed sépare chaque morceau en quatre pistes : voix, batterie, basse, instruments. L’IA tourne sur ton PC, en mode FAST pour aller vite ou HQ pour la qualité.\n\nGratuit jusqu’au 31 janvier, puis 5 € une fois, à vie. Lien en bio.\n\nMusic: \"Senseless\" by Beat Mekanik (CC BY 4.0)\n\n#dj #logicieldj #djsoftware #djfrance #mixage #djlife #reboxed"
+}

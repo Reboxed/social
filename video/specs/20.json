@@ -1,0 +1,52 @@
+{
+  "id": "20",
+  "date": "2027-01-13",
+  "time": "12:30",
+  "title": "Mer 13 janv · Vidéo « Pads »",
+  "music": "touch-of-funk.mp3",
+  "bpm": 130,
+  "hook": {
+    "line1": "64 pads.",
+    "line2": "Zéro matériel en plus.",
+    "small": [
+      "À la souris."
+    ]
+  },
+  "scenes": [
+    {
+      "kicker": "PADS",
+      "color": "green",
+      "line1": "64 pads",
+      "line2": "à la souris.",
+      "shot": "pads"
+    },
+    {
+      "kicker": "TES SONS",
+      "color": "orange",
+      "line1": "Nom, gain, pitch,",
+      "line2": "couleur : à ta façon.",
+      "shot": "padEditor"
+    },
+    {
+      "kicker": "SAMPLER",
+      "color": "blue",
+      "line1": "Capture la boucle",
+      "line2": "qui joue.",
+      "shot": "sampler"
+    },
+    {
+      "kicker": "EXTENSION",
+      "color": "pink",
+      "line1": "Active PADS dans",
+      "line2": "Mods / Plugins.",
+      "shot": "pads"
+    }
+  ],
+  "outro": {
+    "line1": "Prépare tes morceaux.",
+    "line2": "Mixe sur ton PC.",
+    "offer": "jusqu’au 31 janvier",
+    "offerSmall": "puis 5 € une fois, à vie"
+  },
+  "caption": "64 pads. Zéro matériel en plus. 🥁\n\nLance tes sons à la souris, capture la boucle qui joue dans le sampler, règle chaque pad comme tu veux.\nActive l’extension PADS dans Préférences ▸ Mods / Plugins.\n\nGratuit jusqu’au 31 janvier, puis 5 € une fois, à vie. Lien en bio.\n\nMusic: \"Touch of Funk\" by Beat Mekanik (CC BY 4.0)\n\n#dj #logicieldj #djsoftware #djfrance #mixage #djlife #reboxed"
+}

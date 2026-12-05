@@ -1,0 +1,52 @@
+{
+  "id": "18",
+  "date": "2026-12-30",
+  "time": "12:30",
+  "title": "Mer 30 déc · Vidéo « Karaoké du 31 »",
+  "music": "touch-of-funk.mp3",
+  "bpm": 130,
+  "hook": {
+    "line1": "Le karaoké du 31 ?",
+    "line2": "Sur la télé.",
+    "small": [
+      "Paroles synchronisées."
+    ]
+  },
+  "scenes": [
+    {
+      "kicker": "PAROLES",
+      "color": "blue",
+      "line1": "Les paroles",
+      "line2": "sur un 2ᵉ écran.",
+      "shot": "lyrics"
+    },
+    {
+      "kicker": "SYNCHRO",
+      "color": "green",
+      "line1": "Calées sur",
+      "line2": "le morceau qui joue.",
+      "shot": "lyrics"
+    },
+    {
+      "kicker": "SANS LA VOIX",
+      "color": "pink",
+      "line1": "Coupe la voix :",
+      "line2": "tout le monde chante.",
+      "shot": "stems"
+    },
+    {
+      "kicker": "SUGGESTIONS",
+      "color": "orange",
+      "line1": "Le prochain morceau,",
+      "line2": "déjà suggéré.",
+      "shot": "decks"
+    }
+  ],
+  "outro": {
+    "line1": "Prépare tes morceaux.",
+    "line2": "Mixe sur ton PC.",
+    "offer": "jusqu’au 31 janvier",
+    "offerSmall": "puis 5 € une fois, à vie"
+  },
+  "caption": "Le karaoké du 31 ? Sur la télé. 🎤📺\n\nReboxed affiche les paroles synchronisées sur un deuxième écran. Coupe la voix avec les stems, et tout le monde chante.\n\nGratuit jusqu’au 31 janvier, puis 5 € une fois, à vie. Lien en bio.\n\nMusic: \"Touch of Funk\" by Beat Mekanik (CC BY 4.0)\n\n#dj #logicieldj #djsoftware #djfrance #mixage #djlife #reboxed"
+}
