@@ -1,0 +1,53 @@
+{
+  "id": "15",
+  "date": "2026-12-09",
+  "time": "12:30",
+  "title": "Mer 9 déc · Vidéo « 4 decks »",
+  "music": "encryption.mp3",
+  "bpm": 125,
+  "hook": {
+    "line1": "2 decks, c’est bien.",
+    "line2": "4, c’est mieux.",
+    "small": [
+      "Ton PC.",
+      "Ton contrôleur."
+    ]
+  },
+  "scenes": [
+    {
+      "kicker": "4 DECKS",
+      "color": "green",
+      "line1": "Passe à 4 decks,",
+      "line2": "quand tu veux.",
+      "shot": "fourDecks"
+    },
+    {
+      "kicker": "SYNC",
+      "color": "blue",
+      "line1": "BEAT SYNC, KEY SYNC.",
+      "line2": "Toujours calé.",
+      "shot": "deck"
+    },
+    {
+      "kicker": "HOT CUES",
+      "color": "orange",
+      "line1": "16 hot cues",
+      "line2": "par morceau.",
+      "shot": "deck"
+    },
+    {
+      "kicker": "STEMS",
+      "color": "pink",
+      "line1": "Et les stems",
+      "line2": "sur chaque deck.",
+      "shot": "stems"
+    }
+  ],
+  "outro": {
+    "line1": "Prépare tes morceaux.",
+    "line2": "Mixe sur ton PC.",
+    "offer": "jusqu’au 31 janvier",
+    "offerSmall": "puis 5 € une fois, à vie"
+  },
+  "caption": "2 decks, c’est bien. 4, c’est mieux. 🎛️\n\nReboxed passe de 2 à 4 decks quand tu veux, avec BEAT SYNC, KEY SYNC, 16 hot cues et les stems sur chaque deck.\nBranche ton contrôleur, mixe sur ton PC.\n\nGratuit jusqu’au 31 janvier, puis 5 € une fois, à vie. Lien en bio.\n\nMusic: \"Encryption\" by Beat Mekanik (CC BY 4.0)\n\n#dj #logicieldj #djsoftware #djfrance #mixage #djlife #reboxed"
+}

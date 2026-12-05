@@ -76,3 +76,19 @@ mode check affiche une erreur de token, regénère-le (étape 2.4) et remplace l
 node scripts/publish.mjs --dry-run          # sans token : ce qui partira, fichiers et légendes vérifiés
 IG_ACCESS_TOKEN=… IG_USER_ID=… node scripts/publish.mjs --check
 ```
+
+## Vidéos automatiques (Remotion)
+
+- La file : `video/specs/<id>.json` (date, heure, accroche, 4 scènes, musique, légende). Le modèle : `video/src/Promo.tsx`
+  (accroche sur la montée, drop sur la 1re scène, 13 mesures calées sur le tempo du morceau).
+- L'Action **Videos** (toutes les 6 h) fabrique les vidéos prévues dans les 5 jours, les ajoute au calendrier et poste un
+  **aperçu** dans l'issue épinglée. Pour en annuler une : `"<id>": { "skipped": true }` dans `published.json`.
+- Musiques : `video/public/music/*.mp3`, extraits de 32 s qui commencent 2 mesures avant un drop (CC BY 4.0, Beat Mekanik ;
+  crédit dans chaque légende). Captures : `video/public/shots/` (interface en français).
+- En local : `cd video && npx remotion studio` pour prévisualiser ; `node scripts/render-videos.mjs --only 16` pour rendre.
+
+## Publication à l'heure
+
+GitHub lance très mal les tâches planifiées (1 à 3 fois par jour au lieu de 24). L'Action **Instagram** fonctionne donc en
+chaîne : chaque passage attend l'heure du prochain post (5 h 30 au plus), publie, puis lance le passage suivant. Le planning
+horaire ne sert qu'à relancer la chaîne si elle s'arrête.
