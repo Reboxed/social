@@ -1,0 +1,52 @@
+{
+  "id": "32",
+  "date": "2027-01-08",
+  "time": "12:30",
+  "title": "Ven 8 janv · Vidéo « Fais ton acapella »",
+  "music": "encryption.mp3",
+  "bpm": 125,
+  "hook": {
+    "line1": "Une acapella ?",
+    "line2": "Coupe le reste.",
+    "small": [
+      "En un geste."
+    ]
+  },
+  "scenes": [
+    {
+      "kicker": "VOIX SEULE",
+      "color": "pink",
+      "line1": "Garde la voix,",
+      "line2": "coupe le reste.",
+      "shot": "stems"
+    },
+    {
+      "kicker": "INSTRU",
+      "color": "blue",
+      "line1": "Ou l’inverse :",
+      "line2": "l’instru seule.",
+      "shot": "stems"
+    },
+    {
+      "kicker": "SUR TON PC",
+      "color": "green",
+      "line1": "Séparé sur ton PC,",
+      "line2": "rien en ligne.",
+      "shot": "stemsQuality"
+    },
+    {
+      "kicker": "MASHUP",
+      "color": "orange",
+      "line1": "Pose-la",
+      "line2": "sur un autre morceau.",
+      "shot": "decks"
+    }
+  ],
+  "outro": {
+    "line1": "Prépare tes morceaux.",
+    "line2": "Mixe sur ton PC.",
+    "offer": "jusqu’au 31 janvier",
+    "offerSmall": "puis 5 € une fois, à vie"
+  },
+  "caption": "Une acapella ? Coupe le reste. 🎤\n\nGarde la voix, ou l’instru seule, et pose-la sur un autre morceau. La séparation se fait sur ton PC, rien n’est envoyé en ligne.\n\nGratuit jusqu’au 31 janvier, puis 5 € une fois, à vie. Lien en bio.\n\nMusic: \"Encryption\" by Beat Mekanik (CC BY 4.0)\n\n#dj #logicieldj #djsoftware #djfrance #mixage #djlife #djtips #reboxed"
+}

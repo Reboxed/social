@@ -1,0 +1,52 @@
+{
+  "id": "38",
+  "date": "2027-01-29",
+  "time": "12:30",
+  "title": "Ven 29 janv · Vidéo « Prends ta clé »",
+  "music": "senseless.mp3",
+  "bpm": 129,
+  "hook": {
+    "line1": "Encore 3 jours",
+    "line2": "pour l’essayer gratis.",
+    "small": [
+      "Juste ton e-mail."
+    ]
+  },
+  "scenes": [
+    {
+      "kicker": "1",
+      "color": "green",
+      "line1": "Prends ta clé bêta",
+      "line2": "sur le site.",
+      "shot": "decks"
+    },
+    {
+      "kicker": "2",
+      "color": "blue",
+      "line1": "Installe Reboxed",
+      "line2": "sur ton PC.",
+      "shot": "deck"
+    },
+    {
+      "kicker": "3",
+      "color": "orange",
+      "line1": "Range tes morceaux",
+      "line2": "avec les tags auto.",
+      "shot": "autotag"
+    },
+    {
+      "kicker": "4",
+      "color": "pink",
+      "line1": "Et mixe",
+      "line2": "ce week-end.",
+      "shot": "stems"
+    }
+  ],
+  "outro": {
+    "line1": "Prépare tes morceaux.",
+    "line2": "Mixe sur ton PC.",
+    "offer": "jusqu’au 31 janvier",
+    "offerSmall": "puis 5 € une fois, à vie"
+  },
+  "caption": "Encore 3 jours pour l’essayer gratuitement. 🔑\n\n1. Prends ta clé bêta sur le site (juste ton e-mail)\n2. Installe Reboxed sur ton PC\n3. Range tes morceaux\n4. Mixe ce week-end\n\nGratuit jusqu’au 31 janvier, puis 5 € une fois, à vie. Lien en bio.\n\nMusic: \"Senseless\" by Beat Mekanik (CC BY 4.0)\n\n#dj #logicieldj #djsoftware #djfrance #mixage #djlife #djtips #reboxed"
+}
