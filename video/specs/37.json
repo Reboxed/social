@@ -1,0 +1,52 @@
+{
+  "id": "37",
+  "date": "2027-01-25",
+  "time": "12:30",
+  "title": "Lun 25 janv · Vidéo « Dernière semaine gratuite »",
+  "music": "encryption.mp3",
+  "bpm": 125,
+  "hook": {
+    "line1": "Dernière semaine",
+    "line2": "de bêta gratuite.",
+    "small": [
+      "Jusqu’à dimanche."
+    ]
+  },
+  "scenes": [
+    {
+      "kicker": "4 DECKS",
+      "color": "green",
+      "line1": "Jusqu’à 4 decks,",
+      "line2": "BEAT et KEY SYNC.",
+      "shot": "fourDecks"
+    },
+    {
+      "kicker": "STEMS",
+      "color": "pink",
+      "line1": "Les stems",
+      "line2": "en direct.",
+      "shot": "stems"
+    },
+    {
+      "kicker": "TAGS",
+      "color": "orange",
+      "line1": "Ta bibliothèque",
+      "line2": "rangée pour toi.",
+      "shot": "autotag"
+    },
+    {
+      "kicker": "PAROLES",
+      "color": "blue",
+      "line1": "Le karaoké",
+      "line2": "sur un 2ᵉ écran.",
+      "shot": "lyrics"
+    }
+  ],
+  "outro": {
+    "line1": "Prépare tes morceaux.",
+    "line2": "Mixe sur ton PC.",
+    "offer": "jusqu’au 31 janvier",
+    "offerSmall": "puis 5 € une fois, à vie"
+  },
+  "caption": "Dernière semaine de bêta gratuite. ⏳\n\nJusqu’à dimanche 31 janvier, Reboxed est gratuit avec une clé bêta. Ensuite, 5 € une fois, à vie ; les bêta-testeurs auront une réduction.\n\nGratuit jusqu’au 31 janvier, puis 5 € une fois, à vie. Lien en bio.\n\nMusic: \"Encryption\" by Beat Mekanik (CC BY 4.0)\n\n#dj #logicieldj #djsoftware #djfrance #mixage #djlife #djtips #reboxed"
+}

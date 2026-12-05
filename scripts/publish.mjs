@@ -81,6 +81,16 @@ async function publish(p) {
   return { mediaId: id, permalink: permalink ?? null };
 }
 
+/** After a post: the same visual as a story, so followers see it at the top of their feed.
+ * Reels use their 9:16 cover; carousels and images their first picture. Off with STORIES=0. */
+async function story(p) {
+  const image = p.type === 'reel' ? p.cover : p.media[0];
+  if (!image || !/\.jpe?g$/i.test(image)) return null;
+  const creation = (await graph('POST', `${USER}/media`, { media_type: 'STORIES', image_url: url(image) })).id;
+  await ready(creation, `${p.id} story`);
+  return (await graph('POST', `${USER}/media_publish`, { creation_id: creation })).id;
+}
+
 const now = Date.now();
 const posts = cal.posts.filter((p) => !ONLY || p.id === ONLY);
 if (ONLY && !posts.length) { console.error(`post ${ONLY} absent du calendrier`); process.exit(2); }
@@ -122,7 +132,11 @@ for (const p of posts) {
     published[p.id] = { ...(await publish(p)), at: new Date().toISOString() };
     save();
     log(`✓ publié       ${published[p.id].permalink ?? published[p.id].mediaId}`);
-    done.push({ id: p.id, title: p.title, type: p.type, permalink: published[p.id].permalink });
+    if (process.env.STORIES !== '0') {
+      try { published[p.id].story = await story(p); save(); if (published[p.id].story) log(`✓ story         ${published[p.id].story}`); }
+      catch (e) { log(`⚠ story non publiée (le post, lui, est en ligne) : ${e.message}`); }
+    }
+    done.push({ id: p.id, title: p.title, type: p.type, permalink: published[p.id].permalink, story: !!published[p.id].story });
   } catch (e) { log(`✗ ÉCHEC ${tag}\n    ${e.message}`); failed++; }
 }
 // NOTIFY_FILE (set by the GitHub Action): one JSON line per post published now

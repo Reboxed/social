@@ -1,0 +1,52 @@
+{
+  "id": "31",
+  "date": "2027-01-04",
+  "time": "12:30",
+  "title": "Lun 4 janv · Vidéo « Range ta bibliothèque »",
+  "music": "senseless.mp3",
+  "bpm": 129,
+  "hook": {
+    "line1": "Résolution 2027 :",
+    "line2": "une bibliothèque rangée.",
+    "small": [
+      "Sans y passer la nuit."
+    ]
+  },
+  "scenes": [
+    {
+      "kicker": "TAGS",
+      "color": "orange",
+      "line1": "Album, genre, année :",
+      "line2": "trouvés pour toi.",
+      "shot": "autotag"
+    },
+    {
+      "kicker": "TU VALIDES",
+      "color": "green",
+      "line1": "Tu vérifies",
+      "line2": "chaque changement.",
+      "shot": "autotag"
+    },
+    {
+      "kicker": "PLAYLISTS",
+      "color": "blue",
+      "line1": "Dossiers et playlists,",
+      "line2": "comme tu veux.",
+      "shot": "playlists"
+    },
+    {
+      "kicker": "PRÊT",
+      "color": "pink",
+      "line1": "Et tu mixes",
+      "line2": "au lieu de ranger.",
+      "shot": "decks"
+    }
+  ],
+  "outro": {
+    "line1": "Prépare tes morceaux.",
+    "line2": "Mixe sur ton PC.",
+    "offer": "jusqu’au 31 janvier",
+    "offerSmall": "puis 5 € une fois, à vie"
+  },
+  "caption": "Résolution 2027 : une bibliothèque rangée. 🗂️\n\nReboxed trouve album, genre et année, tu vérifies chaque changement avant qu’il soit enregistré. Moins de rangement, plus de mix.\n\nGratuit jusqu’au 31 janvier, puis 5 € une fois, à vie. Lien en bio.\n\nMusic: \"Senseless\" by Beat Mekanik (CC BY 4.0)\n\n#dj #logicieldj #djsoftware #djfrance #mixage #djlife #djtips #reboxed"
+}

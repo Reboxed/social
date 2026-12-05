@@ -1,0 +1,52 @@
+{
+  "id": "36",
+  "date": "2027-01-22",
+  "time": "12:30",
+  "title": "Ven 22 janv · Vidéo « Pads et sampler »",
+  "music": "touch-of-funk.mp3",
+  "bpm": 130,
+  "hook": {
+    "line1": "Un drop en plus ?",
+    "line2": "Lance-le au pad.",
+    "small": [
+      "À la souris."
+    ]
+  },
+  "scenes": [
+    {
+      "kicker": "SAMPLER",
+      "color": "blue",
+      "line1": "Capture la boucle",
+      "line2": "qui joue.",
+      "shot": "sampler"
+    },
+    {
+      "kicker": "PADS",
+      "color": "green",
+      "line1": "Lance tes sons",
+      "line2": "au bon moment.",
+      "shot": "pads"
+    },
+    {
+      "kicker": "TES KITS",
+      "color": "orange",
+      "line1": "Chaque pad",
+      "line2": "à ta façon.",
+      "shot": "padEditor"
+    },
+    {
+      "kicker": "EXTENSION",
+      "color": "pink",
+      "line1": "Active PADS dans",
+      "line2": "Mods / Plugins.",
+      "shot": "pads"
+    }
+  ],
+  "outro": {
+    "line1": "Prépare tes morceaux.",
+    "line2": "Mixe sur ton PC.",
+    "offer": "jusqu’au 31 janvier",
+    "offerSmall": "puis 5 € une fois, à vie"
+  },
+  "caption": "Un drop en plus ? Lance-le au pad. 🥁\n\nCapture la boucle qui joue, lance tes sons au bon moment, règle chaque pad. Active l’extension PADS dans Préférences ▸ Mods / Plugins.\n\nGratuit jusqu’au 31 janvier, puis 5 € une fois, à vie. Lien en bio.\n\nMusic: \"Touch of Funk\" by Beat Mekanik (CC BY 4.0)\n\n#dj #logicieldj #djsoftware #djfrance #mixage #djlife #djtips #reboxed"
+}

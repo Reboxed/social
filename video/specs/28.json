@@ -1,0 +1,52 @@
+{
+  "id": "28",
+  "date": "2026-12-25",
+  "time": "12:30",
+  "title": "Ven 25 déc · Vidéo « Joyeux Noël »",
+  "music": "touch-of-funk.mp3",
+  "bpm": 130,
+  "hook": {
+    "line1": "Joyeux Noël",
+    "line2": "aux DJ qui bossent.",
+    "small": [
+      "On vous voit. 🎄"
+    ]
+  },
+  "scenes": [
+    {
+      "kicker": "CE SOIR",
+      "color": "green",
+      "line1": "Ton set de Noël",
+      "line2": "tourne sur ton PC.",
+      "shot": "decks"
+    },
+    {
+      "kicker": "KARAOKÉ",
+      "color": "blue",
+      "line1": "Le karaoké",
+      "line2": "pour la famille.",
+      "shot": "lyrics"
+    },
+    {
+      "kicker": "SANS LA VOIX",
+      "color": "pink",
+      "line1": "Coupe la voix,",
+      "line2": "tout le monde chante.",
+      "shot": "stems"
+    },
+    {
+      "kicker": "À TES COULEURS",
+      "color": "orange",
+      "line1": "Un thème",
+      "line2": "pour les fêtes.",
+      "shot": "themeEmber"
+    }
+  ],
+  "outro": {
+    "line1": "Prépare tes morceaux.",
+    "line2": "Mixe sur ton PC.",
+    "offer": "jusqu’au 31 janvier",
+    "offerSmall": "puis 5 € une fois, à vie"
+  },
+  "caption": "Joyeux Noël aux DJ qui bossent ce soir 🎄🎧\n\nEt pour ceux qui mixent en famille : les paroles sur la télé, la voix coupée, et tout le monde chante.\n\nGratuit jusqu’au 31 janvier, puis 5 € une fois, à vie. Lien en bio.\n\nMusic: \"Touch of Funk\" by Beat Mekanik (CC BY 4.0)\n\n#dj #logicieldj #djsoftware #djfrance #mixage #djlife #djtips #reboxed"
+}

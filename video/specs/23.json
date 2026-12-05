@@ -1,0 +1,52 @@
+{
+  "id": "23",
+  "date": "2026-12-07",
+  "time": "12:30",
+  "title": "Lun 7 déc · Vidéo « Prépare ton set »",
+  "music": "dance-the-night-away-ii.mp3",
+  "bpm": 128,
+  "hook": {
+    "line1": "Ton set,",
+    "line2": "prêt avant la soirée.",
+    "small": [
+      "4 réflexes."
+    ]
+  },
+  "scenes": [
+    {
+      "kicker": "1 · TAGS",
+      "color": "orange",
+      "line1": "Des tags propres,",
+      "line2": "trouvés pour toi.",
+      "shot": "autotag"
+    },
+    {
+      "kicker": "2 · CUES",
+      "color": "blue",
+      "line1": "Tes hot cues",
+      "line2": "aux bons endroits.",
+      "shot": "deck"
+    },
+    {
+      "kicker": "3 · PLAYLISTS",
+      "color": "green",
+      "line1": "Une playlist",
+      "line2": "par moment de soirée.",
+      "shot": "playlists"
+    },
+    {
+      "kicker": "4 · STEMS",
+      "color": "pink",
+      "line1": "Les stems",
+      "line2": "déjà séparés.",
+      "shot": "stems"
+    }
+  ],
+  "outro": {
+    "line1": "Prépare tes morceaux.",
+    "line2": "Mixe sur ton PC.",
+    "offer": "jusqu’au 31 janvier",
+    "offerSmall": "puis 5 € une fois, à vie"
+  },
+  "caption": "Ton set, prêt avant la soirée. ✅\n\n1. Des tags propres\n2. Tes hot cues aux bons endroits\n3. Une playlist par moment de la soirée\n4. Les stems déjà séparés\n\nEnregistre ce post pour ta prochaine date 📌\n\nGratuit jusqu’au 31 janvier, puis 5 € une fois, à vie. Lien en bio.\n\nMusic: \"Dance the Night Away II\" by Beat Mekanik (CC BY 4.0)\n\n#dj #logicieldj #djsoftware #djfrance #mixage #djlife #djtips #reboxed"
+}

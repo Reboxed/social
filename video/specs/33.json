@@ -1,0 +1,52 @@
+{
+  "id": "33",
+  "date": "2027-01-11",
+  "time": "12:30",
+  "title": "Lun 11 janv · Vidéo « Mixe en accord »",
+  "music": "touch-of-funk.mp3",
+  "bpm": 130,
+  "hook": {
+    "line1": "Ton mix sonne faux ?",
+    "line2": "Mixe en accord.",
+    "small": [
+      "KEY SYNC."
+    ]
+  },
+  "scenes": [
+    {
+      "kicker": "TONALITÉ",
+      "color": "blue",
+      "line1": "La tonalité",
+      "line2": "de chaque morceau.",
+      "shot": "deck"
+    },
+    {
+      "kicker": "KEY SYNC",
+      "color": "green",
+      "line1": "KEY SYNC",
+      "line2": "les accorde.",
+      "shot": "decks"
+    },
+    {
+      "kicker": "BEAT SYNC",
+      "color": "orange",
+      "line1": "BEAT SYNC",
+      "line2": "les cale.",
+      "shot": "deck"
+    },
+    {
+      "kicker": "À 4 DECKS",
+      "color": "pink",
+      "line1": "Même",
+      "line2": "à 4 decks.",
+      "shot": "fourDecks"
+    }
+  ],
+  "outro": {
+    "line1": "Prépare tes morceaux.",
+    "line2": "Mixe sur ton PC.",
+    "offer": "jusqu’au 31 janvier",
+    "offerSmall": "puis 5 € une fois, à vie"
+  },
+  "caption": "Ton mix sonne faux ? Mixe en accord. 🎹\n\nChaque morceau affiche sa tonalité. KEY SYNC les accorde, BEAT SYNC les cale, même à 4 decks.\n\nGratuit jusqu’au 31 janvier, puis 5 € une fois, à vie. Lien en bio.\n\nMusic: \"Touch of Funk\" by Beat Mekanik (CC BY 4.0)\n\n#dj #logicieldj #djsoftware #djfrance #mixage #djlife #djtips #reboxed"
+}

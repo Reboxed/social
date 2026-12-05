@@ -1,0 +1,52 @@
+{
+  "id": "26",
+  "date": "2026-12-18",
+  "time": "12:30",
+  "title": "Ven 18 déc · Vidéo « Mariage et soirées »",
+  "music": "touch-of-funk.mp3",
+  "bpm": 130,
+  "hook": {
+    "line1": "Mariage, anniv,",
+    "line2": "soirée d’entreprise.",
+    "small": [
+      "Un seul logiciel."
+    ]
+  },
+  "scenes": [
+    {
+      "kicker": "KARAOKÉ",
+      "color": "blue",
+      "line1": "Les paroles",
+      "line2": "sur un 2ᵉ écran.",
+      "shot": "lyrics"
+    },
+    {
+      "kicker": "SANS LA VOIX",
+      "color": "pink",
+      "line1": "Coupe la voix :",
+      "line2": "tout le monde chante.",
+      "shot": "stems"
+    },
+    {
+      "kicker": "PLAYLISTS",
+      "color": "green",
+      "line1": "Une playlist",
+      "line2": "par moment de la soirée.",
+      "shot": "playlists"
+    },
+    {
+      "kicker": "PAUSE",
+      "color": "orange",
+      "line1": "Besoin d’une pause ?",
+      "line2": "L’Automix enchaîne.",
+      "shot": "decks"
+    }
+  ],
+  "outro": {
+    "line1": "Prépare tes morceaux.",
+    "line2": "Mixe sur ton PC.",
+    "offer": "jusqu’au 31 janvier",
+    "offerSmall": "puis 5 € une fois, à vie"
+  },
+  "caption": "Mariage, anniversaire, soirée d’entreprise : un seul logiciel. 💍🎉\n\nParoles sur un 2e écran pour le karaoké, voix coupée avec les stems, une playlist par moment de la soirée, et l’Automix quand tu dois souffler.\n\nGratuit jusqu’au 31 janvier, puis 5 € une fois, à vie. Lien en bio.\n\nMusic: \"Touch of Funk\" by Beat Mekanik (CC BY 4.0)\n\n#dj #logicieldj #djsoftware #djfrance #mixage #djlife #djtips #reboxed"
+}
