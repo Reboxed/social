@@ -71,7 +71,7 @@ jobs:
         run: |
           [ -s "$FILE" ] || exit 0
           while read -r line; do
-            body=$(printf '%s' "$line" | jq -r --arg base "$BASE" '"🎬 **Vidéo prête** : post " + .id + " · " + .title + "\nPublication automatique le " + .date + " à " + .time + " (Paris).\n\nAperçu (en ligne quelques minutes après ce message) : " + $base + .mp4 + "\n\nPour l’annuler :ajoute `\"" + .id + "\": { \"skipped\": true }` dans `published.json`, ou demande-le à Claude."')
+            body=$(printf '%s' "$line" | jq -r --arg base "$BASE" '"🎬 **Vidéo prête** : post " + .id + " · " + .title + "\nPublication automatique le " + .date + " à " + .time + " (Paris).\n\nAperçu (en ligne quelques minutes après ce message) : " + $base + .mp4 + "\n\nPour l’annuler, ajoute `\"" + .id + "\": { \"skipped\": true }` dans `published.json`, ou demande-le à Claude."')
             gh issue comment "$ISSUE" -R "$GITHUB_REPOSITORY" --body "$body"
           done < "$FILE"
       - name: Notify (failure)
