@@ -14,7 +14,7 @@ export const SHOTS = {
   deck: { src: "shots/01-performance.png", imgW: 1584, crop: [0, 238, 800, 575], width: 920 },
   fourDecks: { src: "shots/04-four-decks.png", imgW: 1584, crop: [0, 0, 1584, 690], width: 920 },
   stems: { src: "shots/02-stems.png", imgW: 1584, crop: [0, 70, 890, 575], width: 920 },
-  stemsQuality: { src: "shots/19-stems-settings.png", imgW: 1584, crop: [296, 360, 1296, 560], width: 920 },
+  stemsQuality: { src: "shots/19-stems-settings.png", imgW: 1584, crop: [520, 350, 1300, 620], width: 920 },
   autotag: { src: "shots/10-autotag-recipe.png", imgW: 1584, crop: [412, 282, 1172, 640], width: 920 },
   playlists: { src: "shots/06-library.png", imgW: 1584, crop: [0, 36, 760, 300], width: 920 },
   lyrics: { src: "shots/22-lyrics.png", imgW: 1440, crop: [0, 160, 1440, 1200], width: 860 },
