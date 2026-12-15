@@ -23,6 +23,11 @@ const plan = {
   '11': ['2026-12-24', 'image', [`${M}11-noel.jpg`]],
   '12': ['2026-12-27', 'carousel', seq('12-retro', 7)],
   '13': ['2026-12-31', 'image', [`${M}13-bonne-annee.jpg`]],
+  // animated logos (Reboxed_promo/logos), music added for Instagram
+  '39': ['2026-12-20', 'reel', [`${M}39-logo-reboxed.mp4`]],
+  '40': ['2026-12-26', 'reel', [`${M}40-logo-relighted.mp4`]],
+  '41': ['2026-12-29', 'reel', [`${M}41-logo-remashed.mp4`]],
+  '42': ['2027-01-02', 'reel', [`${M}42-logo-trois.mp4`]],
 };
 
 // Paris is UTC+1 all December (no DST).
