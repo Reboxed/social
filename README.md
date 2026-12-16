@@ -92,3 +92,6 @@ IG_ACCESS_TOKEN=… IG_USER_ID=… node scripts/publish.mjs --check
 GitHub lance très mal les tâches planifiées (1 à 3 fois par jour au lieu de 24). L'Action **Instagram** fonctionne donc en
 chaîne : chaque passage attend l'heure du prochain post (5 h 30 au plus), publie, puis lance le passage suivant. Le planning
 horaire ne sert qu'à relancer la chaîne si elle s'arrête.
+
+## Stories
+Chaque post part aussi en story, avec une image dédiée `media/<mois>/<id>-story.jpg` (1080 × 1920) : le visuel entier, centré dans une zone sûre (90 px des côtés, 260 px en haut et en bas), sur un fond flouté. Elle est créée par `node scripts/make-stories.mjs` (aussi lancé par l'Action Videos). Sans cette image, pas de story.

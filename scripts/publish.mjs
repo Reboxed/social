@@ -84,8 +84,10 @@ async function publish(p) {
 /** After a post: the same visual as a story, so followers see it at the top of their feed.
  * Reels use their 9:16 cover; carousels and images their first picture. Off with STORIES=0. */
 async function story(p) {
-  const image = p.type === 'reel' ? p.cover : p.media[0];
-  if (!image || !/\.jpe?g$/i.test(image)) return null;
+  // Only the dedicated 1080 x 1920 story image (scripts/make-stories.mjs): the post's own visual (4:5 slide,
+  // or a cover with text up to the edges) gets its sides cut on phones. No story image → no story.
+  const image = `${p.media[0].slice(0, p.media[0].lastIndexOf('/'))}/${p.id}-story.jpg`;
+  if (!existsSync(join(root, image))) { log(`· pas d'image story (${image}) : pas de story pour ${p.id}`); return null; }
   const creation = (await graph('POST', `${USER}/media`, { media_type: 'STORIES', image_url: url(image) })).id;
   await ready(creation, `${p.id} story`);
   return (await graph('POST', `${USER}/media_publish`, { creation_id: creation })).id;
