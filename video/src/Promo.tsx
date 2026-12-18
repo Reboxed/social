@@ -36,6 +36,9 @@ export type PromoProps = {
   readonly hook: { readonly line1: string; readonly line2: string; readonly small?: readonly string[] };
   readonly scenes: readonly { readonly kicker: string; readonly color: ColorKey; readonly line1: string; readonly line2: string; readonly shot: ShotKey }[];
   readonly outro: { readonly line1: string; readonly line2: string; readonly offer: string; readonly offerSmall: string };
+  // Optional voice-over (the user's cloned voice, made by scripts/make-voice.mjs): each line starts on its bar,
+  // or just after the previous line if that one runs long. The music is ducked under it.
+  readonly voice?: readonly { readonly bar: number; readonly text: string; readonly file?: string; readonly dur?: number }[];
 };
 
 const SAFE: React.CSSProperties = { position: "absolute", left: 80, right: 80, top: 220, bottom: 470, display: "flex", flexDirection: "column", justifyContent: "center", gap: 44 };
@@ -128,13 +131,31 @@ const Outro: React.FC<{ readonly outro: PromoProps["outro"]; readonly bpm: numbe
   );
 };
 
-const Music: React.FC<{ readonly file: string; readonly fadeFrom: number; readonly end: number }> = ({ file, fadeFrom, end }) => (
-  <Audio src={staticFile(`music/${file}`)} volume={(f) => interpolate(f, [fadeFrom, end], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" })} />
+type Placed = { readonly start: number; readonly len: number; readonly file: string };
+const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
+
+const Music: React.FC<{ readonly file: string; readonly fadeFrom: number; readonly end: number; readonly duck: readonly Placed[] }> = ({ file, fadeFrom, end, duck }) => (
+  <Audio
+    src={staticFile(`music/${file}`)}
+    volume={(f) => {
+      const fade = interpolate(f, [fadeFrom, end], [1, 0], clamp);
+      // 30 % under each voice line, with short ramps
+      const under = Math.min(1, ...duck.map((v) => interpolate(f, [v.start - 8, v.start, v.start + v.len, v.start + v.len + 10], [1, 0.3, 0.3, 1], clamp)));
+      return fade * under;
+    }}
+  />
 );
 
-export const Promo: React.FC<PromoProps> = ({ bpm, music, hook, scenes, outro }) => {
+export const Promo: React.FC<PromoProps> = ({ bpm, music, hook, scenes, outro, voice }) => {
   const { fps } = useVideoConfig();
   const at = (bars: number) => barFrames(bars, bpm, fps);
+  let prevEnd = 0;
+  const placed: Placed[] = (voice ?? []).filter((v) => v.file && v.dur).map((v) => {
+    const start = Math.max(at(v.bar) + Math.round(0.1 * fps), prevEnd + Math.round(0.15 * fps));
+    const len = Math.ceil((v.dur ?? 0) * fps);
+    prevEnd = start + len;
+    return { start, len, file: v.file as string };
+  });
   return (
     <>
       <Track name="Scènes">
@@ -152,9 +173,18 @@ export const Promo: React.FC<PromoProps> = ({ bpm, music, hook, scenes, outro })
       </Track>
       <Track name="Musique">
         <Sequence name="Musique" from={0} durationInFrames={at(BARS)}>
-          <Music file={music} fadeFrom={at(BARS - 1)} end={at(BARS)} />
+          <Music file={music} fadeFrom={at(BARS - 1)} end={at(BARS)} duck={placed} />
         </Sequence>
       </Track>
+      {placed.length > 0 && (
+        <Track name="Voix">
+          {placed.map((v, i) => (
+            <Sequence key={i} name={`Voix ${i + 1}`} from={v.start} durationInFrames={v.len + 2}>
+              <Audio src={staticFile(v.file)} />
+            </Sequence>
+          ))}
+        </Track>
+      )}
     </>
   );
 };

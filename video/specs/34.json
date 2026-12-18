@@ -48,5 +48,35 @@
     "offer": "jusqu’au 31 janvier",
     "offerSmall": "puis 5 € une fois, à vie"
   },
-  "caption": "Plus que 2 semaines de bêta gratuite. ⏳\n\nJusqu’au 31 janvier, Reboxed est gratuit avec une clé bêta (juste ton e-mail). Ensuite, 5 € une fois, à vie ; les bêta-testeurs auront une réduction.\n\nGratuit jusqu’au 31 janvier, puis 5 € une fois, à vie. Lien en bio.\n\nMusic: \"Dance the Night Away II\" by Beat Mekanik (CC BY 4.0)\n\n#dj #logicieldj #djsoftware #djfrance #mixage #djlife #djtips #reboxed"
+  "caption": "Plus que 2 semaines de bêta gratuite. ⏳\n\nJusqu’au 31 janvier, Reboxed est gratuit avec une clé bêta (juste ton e-mail). Ensuite, 5 € une fois, à vie ; les bêta-testeurs auront une réduction.\n\nGratuit jusqu’au 31 janvier, puis 5 € une fois, à vie. Lien en bio.\n\nVoix générée par IA à partir de ma propre voix.\n\nMusic: \"Dance the Night Away II\" by Beat Mekanik (CC BY 4.0)\n\n#dj #logicieldj #djsoftware #djfrance #mixage #djlife #djtips #reboxed",
+  "voice": [
+    {
+      "bar": 0,
+      "text": "Il reste deux semaines pour tester Reboxed gratuitement.",
+      "file": "voice/34/l1.mp3",
+      "dur": 2.42,
+      "hash": "764a2d980a35"
+    },
+    {
+      "bar": 2,
+      "text": "Les stems, les tags, les paroles : tout est inclus.",
+      "file": "voice/34/l2.mp3",
+      "dur": 2.85,
+      "hash": "d5554bb0bea3"
+    },
+    {
+      "bar": 6,
+      "text": "Une clé bêta, juste ton e-mail, et c’est parti.",
+      "file": "voice/34/l3.mp3",
+      "dur": 2.66,
+      "hash": "2f1a0a36a62c"
+    },
+    {
+      "bar": 10,
+      "text": "Gratuit jusqu’au trente et un janvier. Lien en bio.",
+      "file": "voice/34/l4.mp3",
+      "dur": 3.58,
+      "hash": "7b064fbb7f62"
+    }
+  ]
 }

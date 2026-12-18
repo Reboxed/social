@@ -48,5 +48,35 @@
     "offer": "jusqu’au 31 janvier",
     "offerSmall": "puis 5 € une fois, à vie"
   },
-  "caption": "La bêta gratuite s’arrête dimanche 31 janvier. ⏳\n\nEnsuite, Reboxed passe à 5 € une fois, à vie, mises à jour comprises. Les bêta-testeurs auront une réduction.\n\nGratuit jusqu’au 31 janvier, puis 5 € une fois, à vie. Lien en bio.\n\nMusic: \"Dance the Night Away II\" by Beat Mekanik (CC BY 4.0)\n\n#dj #logicieldj #djsoftware #djfrance #mixage #djlife #reboxed"
+  "caption": "La bêta gratuite s’arrête dimanche 31 janvier. ⏳\n\nEnsuite, Reboxed passe à 5 € une fois, à vie, mises à jour comprises. Les bêta-testeurs auront une réduction.\n\nGratuit jusqu’au 31 janvier, puis 5 € une fois, à vie. Lien en bio.\n\nVoix générée par IA à partir de ma propre voix.\n\nMusic: \"Dance the Night Away II\" by Beat Mekanik (CC BY 4.0)\n\n#dj #logicieldj #djsoftware #djfrance #mixage #djlife #reboxed",
+  "voice": [
+    {
+      "bar": 0,
+      "text": "Reboxed est gratuit jusqu’à dimanche.",
+      "file": "voice/22/l1.mp3",
+      "dur": 2.21,
+      "hash": "1976a908c963"
+    },
+    {
+      "bar": 2,
+      "text": "Coupe la voix, range tes morceaux, mixe sur ton PC.",
+      "file": "voice/22/l2.mp3",
+      "dur": 3.04,
+      "hash": "f2cd71d566d9"
+    },
+    {
+      "bar": 6,
+      "text": "Ensuite, cinq euros une fois, mises à jour comprises.",
+      "file": "voice/22/l3.mp3",
+      "dur": 3.04,
+      "hash": "71953cc49429"
+    },
+    {
+      "bar": 10,
+      "text": "Il te reste quelques jours. Lien en bio.",
+      "file": "voice/22/l4.mp3",
+      "dur": 2.97,
+      "hash": "afbff7f28c8b"
+    }
+  ]
 }

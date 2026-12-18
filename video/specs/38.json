@@ -48,5 +48,35 @@
     "offer": "jusqu’au 31 janvier",
     "offerSmall": "puis 5 € une fois, à vie"
   },
-  "caption": "Encore 3 jours pour l’essayer gratuitement. 🔑\n\n1. Prends ta clé bêta sur le site (juste ton e-mail)\n2. Installe Reboxed sur ton PC\n3. Range tes morceaux\n4. Mixe ce week-end\n\nGratuit jusqu’au 31 janvier, puis 5 € une fois, à vie. Lien en bio.\n\nMusic: \"Senseless\" by Beat Mekanik (CC BY 4.0)\n\n#dj #logicieldj #djsoftware #djfrance #mixage #djlife #djtips #reboxed"
+  "caption": "Encore 3 jours pour l’essayer gratuitement. 🔑\n\n1. Prends ta clé bêta sur le site (juste ton e-mail)\n2. Installe Reboxed sur ton PC\n3. Range tes morceaux\n4. Mixe ce week-end\n\nGratuit jusqu’au 31 janvier, puis 5 € une fois, à vie. Lien en bio.\n\nVoix générée par IA à partir de ma propre voix.\n\nMusic: \"Senseless\" by Beat Mekanik (CC BY 4.0)\n\n#dj #logicieldj #djsoftware #djfrance #mixage #djlife #djtips #reboxed",
+  "voice": [
+    {
+      "bar": 0,
+      "text": "Plus que trois jours pour l’essayer gratuitement.",
+      "file": "voice/38/l1.mp3",
+      "dur": 1.88,
+      "hash": "15891809db73"
+    },
+    {
+      "bar": 2,
+      "text": "Prends ta clé bêta : il suffit de ton e-mail.",
+      "file": "voice/38/l2.mp3",
+      "dur": 2.63,
+      "hash": "76c9d017f8fb"
+    },
+    {
+      "bar": 6,
+      "text": "Installe Reboxed, range tes morceaux, et mixe ce week-end.",
+      "file": "voice/38/l3.mp3",
+      "dur": 2.88,
+      "hash": "e517e9c85eee"
+    },
+    {
+      "bar": 10,
+      "text": "Gratuit jusqu’à dimanche. Lien en bio.",
+      "file": "voice/38/l4.mp3",
+      "dur": 2.65,
+      "hash": "b1a959c0e48a"
+    }
+  ]
 }

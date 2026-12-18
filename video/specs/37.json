@@ -48,5 +48,35 @@
     "offer": "jusqu’au 31 janvier",
     "offerSmall": "puis 5 € une fois, à vie"
   },
-  "caption": "Dernière semaine de bêta gratuite. ⏳\n\nJusqu’à dimanche 31 janvier, Reboxed est gratuit avec une clé bêta. Ensuite, 5 € une fois, à vie ; les bêta-testeurs auront une réduction.\n\nGratuit jusqu’au 31 janvier, puis 5 € une fois, à vie. Lien en bio.\n\nMusic: \"Encryption\" by Beat Mekanik (CC BY 4.0)\n\n#dj #logicieldj #djsoftware #djfrance #mixage #djlife #djtips #reboxed"
+  "caption": "Dernière semaine de bêta gratuite. ⏳\n\nJusqu’à dimanche 31 janvier, Reboxed est gratuit avec une clé bêta. Ensuite, 5 € une fois, à vie ; les bêta-testeurs auront une réduction.\n\nGratuit jusqu’au 31 janvier, puis 5 € une fois, à vie. Lien en bio.\n\nVoix générée par IA à partir de ma propre voix.\n\nMusic: \"Encryption\" by Beat Mekanik (CC BY 4.0)\n\n#dj #logicieldj #djsoftware #djfrance #mixage #djlife #djtips #reboxed",
+  "voice": [
+    {
+      "bar": 0,
+      "text": "C’est la dernière semaine de bêta gratuite.",
+      "file": "voice/37/l1.mp3",
+      "dur": 2,
+      "hash": "6c7620e94a53"
+    },
+    {
+      "bar": 2,
+      "text": "Après, ce sera cinq euros, une seule fois, à vie.",
+      "file": "voice/37/l2.mp3",
+      "dur": 2.69,
+      "hash": "9a2bac60eb61"
+    },
+    {
+      "bar": 6,
+      "text": "Et les bêta-testeurs auront une réduction.",
+      "file": "voice/37/l3.mp3",
+      "dur": 1.99,
+      "hash": "2c6a6903cfc0"
+    },
+    {
+      "bar": 10,
+      "text": "Prends ta clé avant dimanche. Lien en bio.",
+      "file": "voice/37/l4.mp3",
+      "dur": 2.72,
+      "hash": "ed1f9c986ac9"
+    }
+  ]
 }

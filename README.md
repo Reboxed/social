@@ -95,3 +95,6 @@ horaire ne sert qu'à relancer la chaîne si elle s'arrête.
 
 ## Stories
 Chaque post part aussi en story, avec une image dédiée `media/<mois>/<id>-story.jpg` (1080 × 1920) : le visuel entier, centré dans une zone sûre (90 px des côtés, 260 px en haut et en bas), sur un fond flouté. Elle est créée par `node scripts/make-stories.mjs` (aussi lancé par l'Action Videos). Sans cette image, pas de story.
+
+## Voix off (ta voix clonée)
+Une vidéo peut avoir une liste `voice` dans sa fiche (`{ "bar": 0, "text": "…" }`). `node scripts/make-voice.mjs <id>` fait dire chaque phrase par « Mateo (Reboxed) » dans VoiceStudio (sur ce PC, ~4 min par phrase), écrit `video/public/voice/<id>/lN.mp3` et sa durée ; la musique baisse sous la voix. À faire **avant** le rendu (l'Action ne peut pas générer la voix). Mention « Voix générée par IA à partir de ma propre voix. » dans la légende.
