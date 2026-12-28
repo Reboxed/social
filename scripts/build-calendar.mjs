@@ -5,7 +5,7 @@ import { readFileSync, writeFileSync, readdirSync } from 'node:fs';
 const md = readFileSync(new URL('../legendes/2026-12.md', import.meta.url), 'utf8');
 const TIME = '18:30'; // Europe/Paris
 const M = 'media/2026-12/';
-const seq = (base, n) => Array.from({ length: n }, (_, i) => `${M}${base}-${i + 1}.jpg`);
+const seq = (base, n, dir = M) => Array.from({ length: n }, (_, i) => `${dir}${base}-${i + 1}.jpg`);
 
 // id → date, type, media, [cover], [time, default TIME]. Reels: video to drop in media/2026-12/ before the date (see README).
 const plan = {
@@ -23,6 +23,14 @@ const plan = {
   '11': ['2026-12-24', 'image', [`${M}11-noel.jpg`]],
   '12': ['2026-12-27', 'carousel', seq('12-retro', 7)],
   '43': ['2026-12-29', 'carousel', seq('43-set-du-31', 7), undefined, '18:00'],
+  '44': ['2027-01-05', 'carousel', seq('44-telecharger', 7, 'media/2027-01/'), undefined, '18:00'],
+  '45': ['2027-01-09', 'carousel', seq('45-ranger', 7, 'media/2027-01/'), undefined, '18:00'],
+  '46': ['2027-01-12', 'carousel', seq('46-stems', 7, 'media/2027-01/'), undefined, '18:00'],
+  '47': ['2027-01-16', 'carousel', seq('47-debuter', 7, 'media/2027-01/'), undefined, '18:00'],
+  '48': ['2027-01-19', 'carousel', seq('48-transitions', 7, 'media/2027-01/'), undefined, '18:00'],
+  '49': ['2027-01-23', 'carousel', seq('49-salle', 7, 'media/2027-01/'), undefined, '18:00'],
+  '50': ['2027-01-26', 'carousel', seq('50-rekordbox', 7, 'media/2027-01/'), undefined, '18:00'],
+  '51': ['2027-01-30', 'carousel', seq('51-dernier-week-end', 7, 'media/2027-01/'), undefined, '18:00'],
   // animated logos (Reboxed_promo/logos), music added for Instagram
   '39': ['2026-12-20', 'reel', [`${M}39-logo-reboxed.mp4`]],
   '40': ['2026-12-26', 'reel', [`${M}40-logo-relighted.mp4`]],

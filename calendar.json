@@ -312,6 +312,134 @@
         "media/2026-12/43-set-du-31-7.jpg"
       ],
       "caption": "Le 31, ça ne s’improvise pas. Voici ce que je vérifie avant de brancher. Et toi, tu ajoutes quoi ? Enregistre pour ne rien oublier.\n\n#dj #mix #nouvelan #djdebutant #soiree"
+    },
+    {
+      "id": "44",
+      "title": "Mar 5 janv · Carrousel « Télécharger sans galérer »",
+      "at": "2027-01-05T17:00:00.000Z",
+      "type": "carousel",
+      "media": [
+        "media/2027-01/44-telecharger-1.jpg",
+        "media/2027-01/44-telecharger-2.jpg",
+        "media/2027-01/44-telecharger-3.jpg",
+        "media/2027-01/44-telecharger-4.jpg",
+        "media/2027-01/44-telecharger-5.jpg",
+        "media/2027-01/44-telecharger-6.jpg",
+        "media/2027-01/44-telecharger-7.jpg"
+      ],
+      "caption": "Fini les onglets partout. Une recherche ou un lien, et le morceau arrive rangé. Télécharge uniquement les sons que tu as le droit d’utiliser. Les autres s’achètent sur une boutique officielle.\n\n#dj #mix #musique #djdebutant #djset"
+    },
+    {
+      "id": "45",
+      "title": "Sam 9 janv · Carrousel « Ranger sa musique »",
+      "at": "2027-01-09T17:00:00.000Z",
+      "type": "carousel",
+      "media": [
+        "media/2027-01/45-ranger-1.jpg",
+        "media/2027-01/45-ranger-2.jpg",
+        "media/2027-01/45-ranger-3.jpg",
+        "media/2027-01/45-ranger-4.jpg",
+        "media/2027-01/45-ranger-5.jpg",
+        "media/2027-01/45-ranger-6.jpg",
+        "media/2027-01/45-ranger-7.jpg"
+      ],
+      "caption": "Retrouver un morceau ne devrait pas prendre plus longtemps que de le jouer. Tu es plutôt dossiers ou playlists ?\n\n#dj #mix #bibliotheque #djtips #djdebutant"
+    },
+    {
+      "id": "46",
+      "title": "Mar 12 janv · Carrousel « Les stems »",
+      "at": "2027-01-12T17:00:00.000Z",
+      "type": "carousel",
+      "media": [
+        "media/2027-01/46-stems-1.jpg",
+        "media/2027-01/46-stems-2.jpg",
+        "media/2027-01/46-stems-3.jpg",
+        "media/2027-01/46-stems-4.jpg",
+        "media/2027-01/46-stems-5.jpg",
+        "media/2027-01/46-stems-6.jpg",
+        "media/2027-01/46-stems-7.jpg"
+      ],
+      "caption": "Voix, instruments, basse, batterie : quatre pistes dans un seul morceau. Tu testerais sur lequel ? Télécharge uniquement les sons que tu as le droit d’utiliser. Les autres s’achètent sur une boutique officielle.\n\n#dj #stems #mix #djtips #mashup"
+    },
+    {
+      "id": "47",
+      "title": "Sam 16 janv · Carrousel « Quel matériel pour débuter »",
+      "at": "2027-01-16T17:00:00.000Z",
+      "type": "carousel",
+      "media": [
+        "media/2027-01/47-debuter-1.jpg",
+        "media/2027-01/47-debuter-2.jpg",
+        "media/2027-01/47-debuter-3.jpg",
+        "media/2027-01/47-debuter-4.jpg",
+        "media/2027-01/47-debuter-5.jpg",
+        "media/2027-01/47-debuter-6.jpg",
+        "media/2027-01/47-debuter-7.jpg"
+      ],
+      "caption": "Pas besoin d’une cabine de club pour commencer. Tu as déjà un contrôleur ? Lequel ?\n\n#dj #djdebutant #mix #controleurdj #djtips"
+    },
+    {
+      "id": "48",
+      "title": "Mar 19 janv · Carrousel « Réussir ses transitions »",
+      "at": "2027-01-19T17:00:00.000Z",
+      "type": "carousel",
+      "media": [
+        "media/2027-01/48-transitions-1.jpg",
+        "media/2027-01/48-transitions-2.jpg",
+        "media/2027-01/48-transitions-3.jpg",
+        "media/2027-01/48-transitions-4.jpg",
+        "media/2027-01/48-transitions-5.jpg",
+        "media/2027-01/48-transitions-6.jpg",
+        "media/2027-01/48-transitions-7.jpg"
+      ],
+      "caption": "Une bonne transition, ça se prépare. Tu te fies plus à la clé ou à l’énergie ?\n\n#dj #mix #transition #djtips #harmonicmixing"
+    },
+    {
+      "id": "49",
+      "title": "Sam 23 janv · Carrousel « Faire participer la salle »",
+      "at": "2027-01-23T17:00:00.000Z",
+      "type": "carousel",
+      "media": [
+        "media/2027-01/49-salle-1.jpg",
+        "media/2027-01/49-salle-2.jpg",
+        "media/2027-01/49-salle-3.jpg",
+        "media/2027-01/49-salle-4.jpg",
+        "media/2027-01/49-salle-5.jpg",
+        "media/2027-01/49-salle-6.jpg",
+        "media/2027-01/49-salle-7.jpg"
+      ],
+      "caption": "Ton public a des idées. Autant qu’il les envoie sans crier par-dessus la musique.\n\n#dj #soiree #mix #karaoke #djset"
+    },
+    {
+      "id": "50",
+      "title": "Mar 26 janv · Carrousel « Venir de rekordbox »",
+      "at": "2027-01-26T17:00:00.000Z",
+      "type": "carousel",
+      "media": [
+        "media/2027-01/50-rekordbox-1.jpg",
+        "media/2027-01/50-rekordbox-2.jpg",
+        "media/2027-01/50-rekordbox-3.jpg",
+        "media/2027-01/50-rekordbox-4.jpg",
+        "media/2027-01/50-rekordbox-5.jpg",
+        "media/2027-01/50-rekordbox-6.jpg",
+        "media/2027-01/50-rekordbox-7.jpg"
+      ],
+      "caption": "Changer d’outil sans tout recommencer, ça se vérifie avant. Tu as combien de playlists ?\n\n#dj #rekordbox #mix #djtips #djset"
+    },
+    {
+      "id": "51",
+      "title": "Sam 30 janv · Carrousel « Dernier week-end gratuit »",
+      "at": "2027-01-30T17:00:00.000Z",
+      "type": "carousel",
+      "media": [
+        "media/2027-01/51-dernier-week-end-1.jpg",
+        "media/2027-01/51-dernier-week-end-2.jpg",
+        "media/2027-01/51-dernier-week-end-3.jpg",
+        "media/2027-01/51-dernier-week-end-4.jpg",
+        "media/2027-01/51-dernier-week-end-5.jpg",
+        "media/2027-01/51-dernier-week-end-6.jpg",
+        "media/2027-01/51-dernier-week-end-7.jpg"
+      ],
+      "caption": "La beta se termine le 31 janvier. Après, c’est 5 € une fois. Des questions ? Pose-les ici, je réponds.\n\n#dj #mix #logicieldj #djdebutant #beta"
     }
   ]
 }
