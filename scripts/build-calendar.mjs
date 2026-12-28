@@ -31,6 +31,13 @@ const plan = {
   '49': ['2027-01-23', 'carousel', seq('49-salle', 7, 'media/2027-01/'), undefined, '18:00'],
   '50': ['2027-01-26', 'carousel', seq('50-rekordbox', 7, 'media/2027-01/'), undefined, '18:00'],
   '51': ['2027-01-30', 'carousel', seq('51-dernier-week-end', 7, 'media/2027-01/'), undefined, '18:00'],
+  '52': ['2026-12-30', 'reel', ['media/2026-12/52-planner.mp4'], 'media/2026-12/52-couverture.jpg', '18:00'],
+  '53': ['2027-01-02', 'reel', ['media/2027-01/53-paroles.mp4'], 'media/2027-01/53-couverture.jpg', '18:00'],
+  '54': ['2027-01-07', 'reel', ['media/2027-01/54-telechargement.mp4'], 'media/2027-01/54-couverture.jpg', '18:00'],
+  '55': ['2027-01-10', 'reel', ['media/2027-01/55-bibliotheque.mp4'], 'media/2027-01/55-couverture.jpg', '18:00'],
+  '56': ['2027-01-14', 'reel', ['media/2027-01/56-stems-mod.mp4'], 'media/2027-01/56-couverture.jpg', '18:00'],
+  '57': ['2027-01-21', 'reel', ['media/2027-01/57-demandes.mp4'], 'media/2027-01/57-couverture.jpg', '18:00'],
+  '58': ['2027-01-28', 'reel', ['media/2027-01/58-rekordbox.mp4'], 'media/2027-01/58-couverture.jpg', '18:00'],
   // animated logos (Reboxed_promo/logos), music added for Instagram
   '39': ['2026-12-20', 'reel', [`${M}39-logo-reboxed.mp4`]],
   '40': ['2026-12-26', 'reel', [`${M}40-logo-relighted.mp4`]],
