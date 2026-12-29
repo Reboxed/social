@@ -82,7 +82,7 @@ async function publish(p) {
 }
 
 /** After a post: the same visual as a story, so followers see it at the top of their feed.
- * Reels use their 9:16 cover; carousels and images their first picture. Off with STORIES=0. */
+ * Reels use their 9:16 cover; carousels and images their first picture. Off by default (the API can only post a picture, not a tappable share of the post): STORIES=1 turns it on. */
 async function story(p) {
   // Only the dedicated 1080 x 1920 story image (scripts/make-stories.mjs): the post's own visual (4:5 slide,
   // or a cover with text up to the edges) gets its sides cut on phones. No story image → no story.
@@ -134,7 +134,7 @@ for (const p of posts) {
     published[p.id] = { ...(await publish(p)), at: new Date().toISOString() };
     save();
     log(`✓ publié       ${published[p.id].permalink ?? published[p.id].mediaId}`);
-    if (process.env.STORIES !== '0') {
+    if (process.env.STORIES === '1') {
       try { published[p.id].story = await story(p); save(); if (published[p.id].story) log(`✓ story         ${published[p.id].story}`); }
       catch (e) { log(`⚠ story non publiée (le post, lui, est en ligne) : ${e.message}`); }
     }
